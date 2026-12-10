@@ -1,0 +1,47 @@
+---
+title: ТВ без Луча
+description: Chromecast, Apple TV, AirPlay, DLNA и Miracast тоже работают, ничего ставить не нужно.
+---
+
+import Ways from '../../../../components/Ways.astro';
+
+Телевизор в гостинице, Chromecast у друга, ТВ, в магазине которого нет Луча: все они в том же списке, что и ваши ТВ с
+Лучом, и у каждого значок способа, которым до него добираются. Луч сам выбирает лучший способ и говорит, какой.
+**Other ways…** («Другие способы») под ТВ показывает все способы до него, по строчке о том, что умеет каждый.
+
+<Ways lang="ru" />
+
+
+## Что умеет каждый способ
+
+| | Луч | Google Cast | AirPlay | DLNA | Miracast |
+|---|---|---|---|---|---|
+| Ваш экран | 15⁠–⁠40 мс | ~130⁠–⁠250 мс | отстаёт примерно на 75⁠–⁠170 мс | — | ~100⁠–⁠250 мс |
+| Видео или ссылка | да | да | да | да | — |
+| Фото | да | да | да | да | — |
+| Презентация | чёткая, с лазерной указкой и рисованием | слайды картинками | слайды картинками | слайды картинками | — |
+| Звук компьютера | да | да | да | с опозданием в секунды | — |
+| У кого есть | ТВ с Лучом | Chromecast, Google TV, Android TV, некоторые Sony, Philips, TCL, Vizio | Apple TV; ТВ Samsung, LG, Sony, Vizio, Roku примерно с 2019 года | почти любой умный ТВ примерно с 2012 года | большинство ТВ Samsung, LG, Sony и Android-приставок; Windows |
+
+Порядок, в котором Луч пробует способы для экрана: Луч, Google Cast, Miracast, AirPlay, браузер ТВ. Для файла: Луч,
+Google Cast, AirPlay, DLNA.
+
+## В первый раз
+
+- **Google TV** может понадобиться включить «разрешить другим управлять трансляцией».
+- **Apple TV, ТВ с AirPlay:** на ТВ появится четырёхзначный код, его вводят один раз. До устройств, которые показывают
+  экран только через FairPlay от Apple (некоторые проекторы), Луч добирается старым способом.
+- **DLNA:** Samsung, LG и Sony один раз спрашивают «разрешить это устройство».
+- **Miracast:** ТВ спрашивает «Разрешить?». Через Wi-Fi Direct (большинство Samsung и LG) Linux находит его командой
+  `luchctl find miracast`, а Windows открывает свою панель *Подключить* (Win+K). Пока идёт показ, Wi-Fi занят.
+
+## По платформам
+
+- **Linux:** все способы ([подробнее](https://github.com/Luch-stream/luch-linux/blob/main/docs/other-tvs.md),
+  [AirPlay](https://github.com/Luch-stream/luch-linux/blob/main/docs/airplay.md),
+  [Miracast](https://github.com/Luch-stream/luch-linux/blob/main/docs/miracast.md)).
+- **macOS:** Google Cast, DLNA, Miracast по сети и AirPlay, через который macOS показывает экран сама
+  ([подробнее](https://github.com/Luch-stream/luch-mac/blob/main/docs/other-tvs.md)).
+- **Windows:** Google Cast, AirPlay, DLNA, Miracast по сети и через Wi-Fi Direct
+  ([подробнее](https://github.com/Luch-stream/luch-win/blob/main/docs/other-tvs.md)).
+- **Телефон на Android:** ТВ с Cast, DLNA и AirPlay.

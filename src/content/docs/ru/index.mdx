@@ -1,0 +1,59 @@
+---
+title: Луч
+description: Экран, окно, фильм или фото на любом телевизоре, проекторе или компьютере дома, с задержкой как в игровом стриминге. Открытый код.
+template: splash
+editUrl: false
+lastUpdated: false
+hero:
+  title: Луч
+  tagline: Показывай что угодно, где угодно.
+  image:
+    file: ../../../assets/luch-mark.svg
+    alt: Луч
+  actions:
+    - text: Скачать
+      link: /ru/install/
+      icon: download
+      variant: primary
+    - text: С чего начать
+      link: /ru/start/what-is-luch/
+      icon: right-arrow
+      variant: secondary
+---
+
+import DeviceGrid from '../../../components/DeviceGrid.astro';
+import Features from '../../../components/Features.astro';
+import Ways from '../../../components/Ways.astro';
+import Showcase from '../../../components/Showcase.astro';
+
+<p class="lede">Ваш экран, одно окно, фильм или пачка фотографий на телевизоре в соседней комнате. Луч работает как AirPlay и Chromecast, только он открытый, есть везде и быстрый, как игровой стриминг.</p>
+
+<h2 class="section-title" id="devices">Выберите устройство</h2>
+<p class="section-sub">Поставьте Луч на то, с чего показываете, и на то, где смотрите. Каждая карточка ведёт к своей установке.</p>
+
+<DeviceGrid lang="ru" />
+
+<h2 class="section-title" id="features">Что он умеет</h2>
+
+<Features lang="ru" />
+
+<h2 class="section-title" id="tvs">Работает с телевизорами, которые у вас уже есть</h2>
+<p class="section-sub">Лучше всего, когда на ТВ стоит Луч. Нет его там? Он сам найдёт другой способ и скажет какой.</p>
+
+<Ways lang="ru" />
+
+<h2 class="section-title" id="real">Настоящие комнаты, настоящие экраны</h2>
+
+<Showcase lang="ru" />
+
+<div class="dev-strip not-content">
+	<div>
+		<strong>Делаете что-то своё?</strong>
+		<span>Один открытый протокол, D-Bus API в Linux, <code>luchctl</code> везде и документация, которую ваша LLM прочитает целиком.</span>
+	</div>
+	<div class="dev-links">
+		<a href="/ru/integrate/">Для разработчиков</a>
+		<a href="/ru/integrate/protocol/">Протокол</a>
+		<a href="/llms.txt">llms.txt</a>
+	</div>
+</div>

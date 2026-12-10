@@ -1,0 +1,59 @@
+---
+title: Luch
+description: Show your screen, a window, a film or photos on any TV, projector or computer at home, with the delay of game streaming. Open source.
+template: splash
+editUrl: false
+lastUpdated: false
+hero:
+  title: Luch
+  tagline: Project anything, anywhere.
+  image:
+    file: ../../assets/luch-mark.svg
+    alt: Luch
+  actions:
+    - text: Download
+      link: /install/
+      icon: download
+      variant: primary
+    - text: Get started
+      link: /start/what-is-luch/
+      icon: right-arrow
+      variant: secondary
+---
+
+import DeviceGrid from '../../components/DeviceGrid.astro';
+import Features from '../../components/Features.astro';
+import Ways from '../../components/Ways.astro';
+import Showcase from '../../components/Showcase.astro';
+
+<p class="lede">Your screen, a window, a film or a stack of photos, on the TV in the next room. Luch works like AirPlay and Chromecast, but it is open, it runs on everything, and it is as quick as game streaming.</p>
+
+<h2 class="section-title" id="devices">Pick your device</h2>
+<p class="section-sub">Install Luch on what you send from and on what you show on. Each card opens its install page.</p>
+
+<DeviceGrid />
+
+<h2 class="section-title" id="features">What it does</h2>
+
+<Features />
+
+<h2 class="section-title" id="tvs">Works with the TVs you already have</h2>
+<p class="section-sub">Luch on the TV is best. No Luch there? It finds another way by itself, and tells you which.</p>
+
+<Ways />
+
+<h2 class="section-title" id="real">Real rooms, real screens</h2>
+
+<Showcase />
+
+<div class="dev-strip not-content">
+	<div>
+		<strong>Building something?</strong>
+		<span>One open protocol, a D-Bus API on Linux, a <code>luchctl</code> everywhere, and docs your LLM can read whole.</span>
+	</div>
+	<div class="dev-links">
+		<a href="/integrate/">Integrate</a>
+		<a href="/integrate/protocol/">Protocol</a>
+		<a href="/llms.txt">llms.txt</a>
+	</div>
+</div>

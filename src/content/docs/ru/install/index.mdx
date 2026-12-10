@@ -1,0 +1,26 @@
+---
+title: Скачать
+description: Все загрузки Луча в одном месте, вместе с установкой одной строкой.
+---
+
+import DeviceGrid from '../../../../components/DeviceGrid.astro';
+
+Выберите устройство, чтобы открыть его страницу установки, или скачайте файл прямо отсюда. Все релизы лежат на GitHub,
+а зеркало на [ALT Linux Space](https://altlinux.space/Luch).
+
+<DeviceGrid lang="ru" />
+
+## Прямые ссылки
+
+| Платформа | Где взять | Что это |
+|---|---|---|
+| Android TV, Google TV, проекторы | [luch-release.apk](https://github.com/Luch-stream/luch-android/releases/latest/download/luch-release.apk) | один APK для телевизоров, приставок, проекторов и телефонов, Android 5.0+ |
+| Телефон или планшет на Android | [luch-release.apk](https://github.com/Luch-stream/luch-android/releases/latest/download/luch-release.apk) | тот же APK |
+| Windows 10 и 11 | [luch-win-setup.exe](https://github.com/Luch-stream/luch-win/releases/latest/download/luch-win-setup.exe) | установщик; переносной `.zip` на [странице релиза](https://github.com/Luch-stream/luch-win/releases/latest) |
+| macOS 14+, Apple silicon | [последний релиз](https://github.com/Luch-stream/luch-mac/releases/latest) | `Luch-macOS-…-arm64.dmg` (или `.zip`) |
+| Linux | `curl -fsSL https://github.com/Luch-stream/luch-linux/releases/latest/download/install.sh \| sh` | одна строка, любой дистрибутив; [архивы](https://github.com/Luch-stream/luch-linux/releases/latest) для x86_64 и aarch64 |
+| Steam Deck | [Install-Luch.desktop](https://github.com/Luch-stream/luch-linux/releases/download/deck-latest/Install-Luch.desktop) | ярлык, который ставит Flatpak, плагин Decky и виджет в трее |
+| OBS Studio 30+ (Linux) | [последний релиз](https://github.com/Luch-stream/luch-obs/releases/latest) | расширение Flatpak, `.deb`, `.rpm`, архив |
+| Chrome, Edge, Brave… | [Chrome Web Store](https://chromewebstore.google.com/detail/luch-%E2%80%94-send-videos-to-a-t/ekjbcgaelnobmdedabnbedpflgphhdfk) | нужен Луч на том же компьютере |
+| Firefox | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/luch-send-videos-to-a-tv/) | нужен Луч на том же компьютере |
+| iPhone, iPad | скоро | выпуск в App Store уже в пути |

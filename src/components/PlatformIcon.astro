@@ -1,0 +1,69 @@
+---
+// One icon for a platform: brand marks from simple-icons (CC0), the rest from Luch's own
+// symbolic set (luch-linux assets/transports/symbolic), recoloured to currentColor.
+import { siAndroid, siApple, siLinux, siSteamdeck, siObsstudio, siGithub, siForgejo } from 'simple-icons';
+import tv from '../assets/icons/kinds/kind-tv-symbolic.svg?raw';
+import browser from '../assets/icons/kinds/way-browser-symbolic.svg?raw';
+import computer from '../assets/icons/kinds/kind-computer-symbolic.svg?raw';
+import phone from '../assets/icons/kinds/kind-phone-symbolic.svg?raw';
+import speaker from '../assets/icons/kinds/kind-speaker-symbolic.svg?raw';
+import projector from '../assets/icons/kinds/kind-projector-symbolic.svg?raw';
+import group from '../assets/icons/kinds/kind-group-symbolic.svg?raw';
+
+interface Props {
+	name: string;
+	size?: number;
+	class?: string;
+}
+const { name, size = 28, class: cls } = Astro.props;
+
+const brand = (path: string) =>
+	`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="${path}"/></svg>`;
+const symbolic = (raw: string) =>
+	raw
+		.replace(/<!--[\s\S]*?-->/g, '')
+		.replace(/fill="#222222"/g, 'fill="currentColor"')
+		.replace(/\s(width|height)="16"/g, '');
+
+const windows = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4.2 10.2 3v8.4H2zM11.2 2.85 22 1.3v10.1H11.2zM2 12.6h8.2V21L2 19.8zM11.2 12.6H22v10.1l-10.8-1.55z"/></svg>`;
+
+const icons: Record<string, string> = {
+	android: brand(siAndroid.path),
+	'android-tv': symbolic(tv),
+	windows,
+	macos: brand(siApple.path),
+	linux: brand(siLinux.path),
+	'steam-deck': brand(siSteamdeck.path),
+	obs: brand(siObsstudio.path),
+	browser: symbolic(browser),
+	computer: symbolic(computer),
+	phone: symbolic(phone),
+	speaker: symbolic(speaker),
+	projector: symbolic(projector),
+	group: symbolic(group),
+	github: brand(siGithub.path),
+	forgejo: brand(siForgejo.path),
+};
+const svg = icons[name];
+if (!svg) throw new Error(`PlatformIcon: no icon "${name}"`);
+---
+
+<span
+	class:list={['pi', cls]}
+	style={`--pi-size:${size}px`}
+	aria-hidden="true"
+	set:html={svg}
+/>
+
+<style>
+	.pi {
+		display: inline-flex;
+		width: var(--pi-size);
+		height: var(--pi-size);
+		flex: none;
+	}
+	.pi :global(svg) {
+		width: 100%;
+		height: 100%;
+	}
+</style>

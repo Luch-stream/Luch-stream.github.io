@@ -1,0 +1,34 @@
+---
+// The ways Luch reaches a TV, with the words every Luch app shows for them
+// (luch-linux assets/transports/ways.json, copied as it is).
+import ways from '../assets/icons/ways/ways.json';
+import luch from '../assets/icons/ways/way-luch.svg';
+import cast from '../assets/icons/ways/way-cast.svg';
+import airplay from '../assets/icons/ways/way-airplay.svg';
+import miracast from '../assets/icons/ways/way-miracast.svg';
+import dlna from '../assets/icons/ways/way-dlna.svg';
+import browser from '../assets/icons/ways/way-browser.svg';
+
+interface Props {
+	lang?: 'en' | 'ru';
+}
+const { lang = 'en' } = Astro.props;
+const icons = { luch, cast, miracast, airplay, browser, dlna } as const;
+type Id = keyof typeof icons;
+const order: Id[] = ['luch', 'cast', 'airplay', 'miracast', 'dlna', 'browser'];
+const data = ways.ways as Record<string, { name: Record<string, string>; line: Record<string, string> }>;
+---
+
+<ul class="ways not-content">
+	{
+		order.map((id) => (
+			<li class={`way way-${id}`}>
+				<img src={icons[id].src} width="40" height="40" alt="" />
+				<div>
+					<strong>{data[id].name[lang]}</strong>
+					<span>{data[id].line[lang]}</span>
+				</div>
+			</li>
+		))
+	}
+</ul>

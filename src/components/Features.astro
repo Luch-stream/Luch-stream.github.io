@@ -1,0 +1,111 @@
+---
+import computer from '../assets/icons/kinds/kind-computer-symbolic.svg?raw';
+import tv from '../assets/icons/kinds/kind-tv-symbolic.svg?raw';
+import fast from '../assets/icons/kinds/badge-fast-symbolic.svg?raw';
+import media from '../assets/icons/kinds/badge-media-symbolic.svg?raw';
+import phone from '../assets/icons/kinds/kind-phone-symbolic.svg?raw';
+
+interface Props {
+	lang?: 'en' | 'ru';
+}
+const { lang = 'en' } = Astro.props;
+const ru = lang === 'ru';
+const base = ru ? '/ru' : '';
+
+const sym = (raw: string) =>
+	raw
+		.replace(/<!--[\s\S]*?-->/g, '')
+		.replace(/fill="#222222"/g, 'fill="currentColor"')
+		.replace(/\s(width|height)="16"/g, '');
+const lock = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6.5H4A1.5 1.5 0 0 0 2.5 8v5.5A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5V8A1.5 1.5 0 0 0 12 6.5h-.5V4.5A3.5 3.5 0 0 0 8 1Zm-2 3.5a2 2 0 1 1 4 0v2H6Zm2 4.75a1.25 1.25 0 0 1 .75 2.25v1h-1.5v-1A1.25 1.25 0 0 1 8 9.25Z"/></svg>`;
+
+const features = ru
+	? [
+			{
+				icon: sym(computer),
+				title: 'Откуда угодно',
+				text: 'Mac, компьютер с Windows или Linux, Steam Deck, телефон на Android. Или просто видео в браузере. iPhone и iPad на подходе.',
+				link: '/start/pick-a-device/',
+			},
+			{
+				icon: sym(tv),
+				title: 'Куда угодно',
+				text: 'ТВ и проекторы с Лучом. Chromecast, Apple TV, умные ТВ с DLNA и Miracast — без всяких приложений. Другой компьютер, OBS, браузер.',
+				link: '/use/other-tvs/',
+			},
+			{
+				icon: sym(fast),
+				title: 'Быстро',
+				text: 'Около 13 мс от экрана ноутбука до проектора — так мы намерили сами, без учёта самого дисплея. Хватит, чтобы играть.',
+				link: '/use/mirror/',
+			},
+			{
+				icon: sym(media),
+				title: 'Любой файл',
+				text: 'Фильмы, фото, музыка, PDF и слайды. ТВ играет оригинал: 4K-фильм идёт в 4K, даже если у ноутбука экран меньше.',
+				link: '/use/cast/',
+			},
+			{
+				icon: sym(phone),
+				title: 'Управление',
+				text: 'Пауза с пульта, с телефона или с компьютера. А клавиатура и мышь у ТВ могут управлять самим компьютером.',
+				link: '/use/control/',
+			},
+			{
+				icon: lock,
+				title: 'Только ваше',
+				text: 'Всё остаётся в домашней сети. Ни аккаунтов, ни облака. Код с экрана — один раз, дальше всё зашифровано.',
+				link: '/use/pairing/',
+			},
+		]
+	: [
+			{
+				icon: sym(computer),
+				title: 'Send from anything',
+				text: 'A Mac, a Windows PC, a Linux laptop, a Steam Deck, an Android phone. Or just a video in your browser. iPhone and iPad are coming.',
+				link: '/start/pick-a-device/',
+			},
+			{
+				icon: sym(tv),
+				title: 'Show on anything',
+				text: 'TVs and projectors with Luch. Chromecasts, Apple TVs, smart TVs with DLNA or Miracast, no app needed. Another computer, OBS, a browser.',
+				link: '/use/other-tvs/',
+			},
+			{
+				icon: sym(fast),
+				title: 'Fast',
+				text: 'About 13 ms from a laptop’s screen to the projector, as we measured it, not counting the display. Quick enough to play on.',
+				link: '/use/mirror/',
+			},
+			{
+				icon: sym(media),
+				title: 'Any file',
+				text: 'Films, photos, music, PDFs and slides. The TV plays the original, so a 4K film plays in 4K, whatever your laptop’s screen.',
+				link: '/use/cast/',
+			},
+			{
+				icon: sym(phone),
+				title: 'In control',
+				text: 'Pause from the remote, your phone or the computer. The keyboard and mouse by the TV can even drive the computer.',
+				link: '/use/control/',
+			},
+			{
+				icon: lock,
+				title: 'Private',
+				text: 'It stays on your home network. No account, no cloud. Type a code from the TV once, and everything after is encrypted.',
+				link: '/use/pairing/',
+			},
+		];
+---
+
+<div class="features not-content">
+	{
+		features.map((f) => (
+			<a class="feature" href={`${base}${f.link}`}>
+				<span class="feature-icon" set:html={f.icon} />
+				<strong>{f.title}</strong>
+				<span>{f.text}</span>
+			</a>
+		))
+	}
+</div>

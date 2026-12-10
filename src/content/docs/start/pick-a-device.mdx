@@ -1,0 +1,25 @@
+---
+title: Pick your device
+description: Which Luch to install on what you send from and on what you show on.
+---
+
+import DeviceGrid from '../../../components/DeviceGrid.astro';
+
+You need Luch on two ends: the device you show **from** and the one you show **on**. Both must be on the same
+network (the same Wi-Fi, or Wi-Fi and wired on the same router).
+
+<DeviceGrid />
+
+## The usual pairs
+
+| You want to | Install on the sender | Install on the receiver |
+|---|---|---|
+| Show a laptop's screen on the TV | [Windows](/install/windows/), [macOS](/install/macos/) or [Linux](/install/linux/) | [Android TV](/install/android-tv/) |
+| Play a Steam Deck game on the TV | [Steam Deck](/install/steam-deck/) | [Android TV](/install/android-tv/) |
+| Show your phone's photos on the TV | [Android](/install/android/) | [Android TV](/install/android-tv/) |
+| Send a web video to the TV | [the browser extension](/install/browser-extension/) and Luch on that computer | [Android TV](/install/android-tv/), or a Chromecast with nothing to install |
+| Put one computer's screen on another | Luch on the first | Luch on the second, with *Receive* on ([how](/use/receive/)) |
+| Bring a phone or laptop into a stream | any Luch sender | [OBS Studio](/install/obs/) |
+| Show on a TV you can't install anything on | any Luch sender | nothing: [Cast, AirPlay, DLNA, Miracast](/use/other-tvs/) or [its browser](/use/web-receiver/) |
+
+iPhone and iPad: the app is made (a receiver, and a sender through screen broadcast) and is coming to the App Store.

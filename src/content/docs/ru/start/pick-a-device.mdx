@@ -1,0 +1,25 @@
+---
+title: Выберите устройство
+description: Какой Луч ставить на то, с чего показываете, и на то, где смотрите.
+---
+
+import DeviceGrid from '../../../../components/DeviceGrid.astro';
+
+Луч нужен на обоих концах: на устройстве, **с которого** показываете, и на том, **где** смотрите. Оба должны быть в
+одной сети (в одном Wi-Fi или в Wi-Fi и по кабелю от одного роутера).
+
+<DeviceGrid lang="ru" />
+
+## Частые пары
+
+| Что вы хотите | Что ставить на отправитель | Что ставить на приёмник |
+|---|---|---|
+| Показать экран ноутбука на ТВ | [Windows](/ru/install/windows/), [macOS](/ru/install/macos/) или [Linux](/ru/install/linux/) | [Android TV](/ru/install/android-tv/) |
+| Играть со Steam Deck на ТВ | [Steam Deck](/ru/install/steam-deck/) | [Android TV](/ru/install/android-tv/) |
+| Показать фото с телефона на ТВ | [Android](/ru/install/android/) | [Android TV](/ru/install/android-tv/) |
+| Отправить видео из интернета на ТВ | [расширение браузера](/ru/install/browser-extension/) и Луч на этом компьютере | [Android TV](/ru/install/android-tv/) или Chromecast, на который ничего ставить не надо |
+| Вывести экран одного компьютера на другой | Луч на первом | Луч на втором, с включённым *Receive* (приём) ([как](/ru/use/receive/)) |
+| Добавить телефон или ноутбук в трансляцию | любой отправитель Луча | [OBS Studio](/ru/install/obs/) |
+| Показать на ТВ, куда ничего не поставить | любой отправитель Луча | ничего: [Cast, AirPlay, DLNA, Miracast](/ru/use/other-tvs/) или [его браузер](/ru/use/web-receiver/) |
+
+iPhone и iPad: приложение готово (приёмник, а также отправитель через трансляцию экрана) и скоро появится в App Store.

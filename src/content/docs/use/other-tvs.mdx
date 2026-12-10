@@ -1,0 +1,47 @@
+---
+title: TVs without Luch
+description: Chromecasts, Apple TVs, AirPlay, DLNA and Miracast TVs work too, with nothing to install.
+---
+
+import Ways from '../../../components/Ways.astro';
+
+A hotel TV, a friend's Chromecast, a TV whose store has no Luch: they are in the same list as your Luch TVs, each with
+the icon of the way it is reached. Luch picks the best way by itself and tells you which. **Other ways…** under a TV
+lists every way to it, with one line on what each does.
+
+<Ways />
+
+
+## What each way can do
+
+| | Luch | Google Cast | AirPlay | DLNA | Miracast |
+|---|---|---|---|---|---|
+| Your screen | 15⁠–⁠40 ms | ~130⁠–⁠250 ms | ~75⁠–⁠170 ms behind | — | ~100⁠–⁠250 ms |
+| A video or link | yes | yes | yes | yes | — |
+| Photos | yes | yes | yes | yes | — |
+| A presentation | sharp, with laser and ink | slides as pictures | slides as pictures | slides as pictures | — |
+| Your computer's sound | yes | yes | yes | seconds late | — |
+| Who has it | TVs with Luch | Chromecast, Google TV, Android TV, some Sony, Philips, TCL, Vizio | Apple TV; Samsung, LG, Sony, Vizio, Roku TVs since ~2019 | nearly every smart TV since ~2012 | most Samsung, LG, Sony TVs and Android sticks; Windows |
+
+The order Luch tries for your screen: Luch, Google Cast, Miracast, AirPlay, the TV's browser. For a file: Luch,
+Google Cast, AirPlay, DLNA.
+
+## The first time
+
+- **Google TV** may need "let others control your cast media" on.
+- **Apple TV, AirPlay TVs:** a 4-digit code on the TV, typed once. Devices that mirror only with Apple's FairPlay (some
+  projectors) are reached the old way.
+- **DLNA:** Samsung, LG and Sony ask "allow this device" once.
+- **Miracast:** the TV asks "Allow?". Over Wi-Fi Direct (most Samsung and LG), Linux finds it with
+  `luchctl find miracast` and Windows opens its own *Connect* panel (Win+K). While it shows, the Wi-Fi radio is busy.
+
+## Per platform
+
+- **Linux:** all of these ([details](https://github.com/Luch-stream/luch-linux/blob/main/docs/other-tvs.md),
+  [AirPlay](https://github.com/Luch-stream/luch-linux/blob/main/docs/airplay.md),
+  [Miracast](https://github.com/Luch-stream/luch-linux/blob/main/docs/miracast.md)).
+- **macOS:** Google Cast, DLNA, Miracast over the network, and AirPlay, which macOS mirrors itself
+  ([details](https://github.com/Luch-stream/luch-mac/blob/main/docs/other-tvs.md)).
+- **Windows:** Google Cast, AirPlay, DLNA, Miracast on the network and over Wi-Fi Direct
+  ([details](https://github.com/Luch-stream/luch-win/blob/main/docs/other-tvs.md)).
+- **Android phone:** Cast, DLNA and AirPlay TVs.

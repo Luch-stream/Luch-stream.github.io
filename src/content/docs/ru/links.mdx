@@ -1,0 +1,35 @@
+---
+title: Все проекты
+description: Все репозитории Луча, их релизы и зеркала на ALT Linux Space.
+---
+
+import PlatformIcon from '../../../components/PlatformIcon.astro';
+
+Все репозитории лежат на GitHub, а зеркала на [ALT Linux Space](https://altlinux.space/Luch). Релизы публикуются
+в обоих местах.
+
+| Проект | Что это | GitHub | Релизы | Зеркало |
+|---|---|---|---|---|
+| luch-android | приёмник для Android TV, отправитель и приёмник для телефона; **протокол** | [код](https://github.com/Luch-stream/luch-android) | [релизы](https://github.com/Luch-stream/luch-android/releases) | [ALS](https://altlinux.space/Luch/luch-android) |
+| luch-linux | `luchd`, `luchctl`, `luch-recv`, GNOME, KDE, Phosh, расширение браузера, значки | [код](https://github.com/Luch-stream/luch-linux) | [релизы](https://github.com/Luch-stream/luch-linux/releases) | [ALS](https://altlinux.space/Luch/luch-linux) |
+| luch-win | отправитель и приёмник для Windows | [код](https://github.com/Luch-stream/luch-win) | [релизы](https://github.com/Luch-stream/luch-win/releases) | [ALS](https://altlinux.space/Luch/luch-win) |
+| luch-mac | приложение для macOS, отправитель и приёмник; приложение для iOS | [код](https://github.com/Luch-stream/luch-mac) | [релизы](https://github.com/Luch-stream/luch-mac/releases) | [ALS](https://altlinux.space/Luch/luch-mac) |
+| luch-deck | Steam Deck: плагин Decky, Flatpak, установка | [код](https://github.com/Luch-stream/luch-deck) | [deck-latest](https://github.com/Luch-stream/luch-linux/releases/tag/deck-latest) (в luch-linux) | [ALS](https://altlinux.space/Luch/luch-deck) |
+| luch-obs | Luch Receiver для OBS Studio | [код](https://github.com/Luch-stream/luch-obs) | [релизы](https://github.com/Luch-stream/luch-obs/releases) | [ALS](https://altlinux.space/Luch/luch-obs) |
+| Luch-stream.github.io | этот сайт | [код](https://github.com/Luch-stream/Luch-stream.github.io) | | |
+
+## Магазины
+
+- Расширение браузера: [Chrome Web Store](https://chromewebstore.google.com/detail/luch-%E2%80%94-send-videos-to-a-t/ekjbcgaelnobmdedabnbedpflgphhdfk),
+  [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/luch-send-videos-to-a-tv/)
+- iPhone и iPad: скоро
+
+## Главные документы
+
+- [PROTOCOL.md](https://github.com/Luch-stream/luch-android/blob/main/PROTOCOL.md): протокол
+- [docs/dbus.md](https://github.com/Luch-stream/luch-linux/blob/main/docs/dbus.md): D-Bus API
+- [docs/other-tvs.md](https://github.com/Luch-stream/luch-linux/blob/main/docs/other-tvs.md): телевизоры без Луча
+- [docs/latency-lab.md](https://github.com/Luch-stream/luch-linux/blob/main/docs/latency-lab.md): как измерить задержку
+- [assets/transports](https://github.com/Luch-stream/luch-linux/tree/main/assets/transports): значки и подписи для способов подключения
+
+<p style="display:flex;gap:1rem;align-items:center;margin-top:2rem"><PlatformIcon name="github" size={22} /> <a href="https://github.com/Luch-stream">github.com/Luch-stream</a> <PlatformIcon name="forgejo" size={22} /> <a href="https://altlinux.space/Luch">altlinux.space/Luch</a></p>

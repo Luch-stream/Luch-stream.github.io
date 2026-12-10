@@ -1,0 +1,108 @@
+---
+import PlatformIcon from './PlatformIcon.astro';
+
+interface Props {
+	lang?: 'en' | 'ru';
+}
+const { lang = 'en' } = Astro.props;
+const ru = lang === 'ru';
+const base = ru ? '/ru' : '';
+const gh = 'https://github.com/Luch-stream/';
+
+const t = ru
+	? { sends: 'Отправляет', shows: 'Показывает', install: 'Установить', source: 'Код' }
+	: { sends: 'Sends', shows: 'Shows', install: 'Install', source: 'Source' };
+
+const devices = [
+	{
+		id: 'android-tv',
+		name: 'Android TV',
+		line: ru
+			? 'Android TV, Google TV, приставки и проекторы'
+			: 'Android TV, Google TV, set-top boxes and projectors',
+		roles: ['shows'],
+		repo: 'luch-android',
+	},
+	{
+		id: 'android',
+		name: 'Android',
+		line: ru ? 'Экран и галерея телефона на ТВ' : "Your phone's screen and gallery on the TV",
+		roles: ['sends', 'shows'],
+		repo: 'luch-android',
+	},
+	{
+		id: 'windows',
+		name: 'Windows',
+		line: ru ? 'Значок у часов, установщик' : 'An icon by the clock, one installer',
+		roles: ['sends', 'shows'],
+		repo: 'luch-win',
+	},
+	{
+		id: 'macos',
+		name: 'macOS',
+		line: ru ? 'Луч в строке меню, Apple silicon' : 'A ray in the menu bar, Apple silicon',
+		roles: ['sends', 'shows'],
+		repo: 'luch-mac',
+	},
+	{
+		id: 'linux',
+		name: 'Linux',
+		line: ru ? 'Любой дистрибутив, одна команда' : 'Any distribution, one command',
+		roles: ['sends', 'shows'],
+		repo: 'luch-linux',
+	},
+	{
+		id: 'steam-deck',
+		name: 'Steam Deck',
+		line: ru ? 'Панель в игровом режиме' : 'A panel right in Game Mode',
+		roles: ['sends'],
+		repo: 'luch-deck',
+	},
+	{
+		id: 'obs',
+		name: 'OBS Studio',
+		line: ru ? 'Источник «Luch Receiver» в сцене' : 'A Luch Receiver source in your scene',
+		roles: ['shows'],
+		repo: 'luch-obs',
+	},
+	{
+		id: 'browser',
+		page: 'browser-extension',
+		name: ru ? 'Расширение браузера' : 'Browser extension',
+		line: ru ? 'Кнопка «На ТВ» у любого видео' : 'A To TV button on web videos',
+		roles: ['sends'],
+		repo: 'luch-linux',
+		repoPath: '/tree/main/browser-extension',
+	},
+];
+---
+
+<div class="device-grid not-content">
+	{
+		devices.map((d) => (
+			<article class="device">
+				<a class="device-main" href={`${base}/install/${d.page ?? d.id}/`}>
+					<span class="device-icon">
+						<PlatformIcon name={d.id} size={30} />
+					</span>
+					<span class="device-name">{d.name}</span>
+					<span class="device-line">{d.line}</span>
+					<span class="device-roles">
+						{d.roles.map((r) => (
+							<span class={`role role-${r}`}>{t[r as 'sends' | 'shows']}</span>
+						))}
+					</span>
+					<span class="device-cta">{t.install} →</span>
+				</a>
+				<a
+					class="device-repo"
+					href={`${gh}${d.repo}${d.repoPath ?? ''}`}
+					title={`${t.source}: Luch-stream/${d.repo}`}
+					aria-label={`${t.source}: Luch-stream/${d.repo}`}
+				>
+					<PlatformIcon name="github" size={16} />
+				</a>
+			</article>
+		))
+	}
+</div>
