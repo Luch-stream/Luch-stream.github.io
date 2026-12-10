@@ -17,6 +17,18 @@ const icons = { luch, cast, miracast, airplay, browser, dlna } as const;
 type Id = keyof typeof icons;
 const order: Id[] = ['luch', 'cast', 'airplay', 'miracast', 'dlna', 'browser'];
 const data = ways.ways as Record<string, { name: Record<string, string>; line: Record<string, string> }>;
+// ways.json's "~20–40 ms" for Luch is an estimate of our side alone; the portal gives the measured glass-to-glass figure
+// (slow-motion camera: Linux ≈70 ms, Mac ≈75 ms). The other ways' times are estimates and are labelled so below.
+const lines: Record<string, Record<string, string>> = {
+	luch: {
+		en: 'Luch on the TV: the lowest delay (about 70 ms glass to glass, measured), everything works',
+		ru: 'Луч на ТВ: самая малая задержка (около 70 мс от стекла до стекла, замер), работает всё',
+	},
+};
+const note =
+	lang === 'ru'
+		? 'Время для Луча замерено камерой от экрана до экрана. Для других способов это наша оценка задержки на стороне отправителя: экран ТВ добавляет своё.'
+		: 'The time for Luch is measured with a camera, screen to screen. For the other ways it is our estimate of the sender’s side: the TV’s display adds its own.';
 ---
 
 <ul class="ways not-content">
@@ -26,9 +38,10 @@ const data = ways.ways as Record<string, { name: Record<string, string>; line: R
 				<img src={icons[id].src} width="40" height="40" alt="" />
 				<div>
 					<strong>{data[id].name[lang]}</strong>
-					<span>{data[id].line[lang]}</span>
+					<span>{lines[id]?.[lang] ?? data[id].line[lang]}</span>
 				</div>
 			</li>
 		))
 	}
 </ul>
+<p class="ways-note not-content">{note}</p>

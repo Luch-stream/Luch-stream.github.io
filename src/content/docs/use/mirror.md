@@ -18,16 +18,17 @@ The first time with each TV, type the code it shows ([pairing](/use/pairing/)).
 
 ## Modes on Linux
 
-| Mode | What | Delay on the computer |
+| Mode | What | Capture and encode on the computer |
 |---|---|---|
 | `fast` | the whole main monitor, read straight from the graphics card | about 5–6 ms with a hardware encoder |
 | `monitor` | a monitor through the desktop's screen sharing | 15–25 ms |
 | `window` | [one window](/use/one-window/) | as `monitor` |
 | `virtual` | [a second screen](/use/one-window/#a-second-screen) at the TV's size | as `monitor` |
 
-`luchctl mirror "Living room TV" window` picks one; GNOME's menu lists them all. Measured on an Intel laptop and a
-projector over Wi-Fi in `fast`: about 5.5 ms capture and encode, 2 ms network, 5.5 ms decode, **about 13 ms** in all,
-the display not counted.
+`luchctl mirror "Living room TV" window` picks one; GNOME's menu lists them all. Filmed with a
+slow-motion camera, a Linux laptop in `fast` reaches a projector over Wi-Fi in **about 70 ms, glass to glass** (a Mac:
+about 75 ms). Luch's own part of that, from capture to the decoded picture, is about 13–15 ms (capture and encode about
+5 ms, network 2–4 ms, decode 5–7 ms); the rest is the displays, mostly the projector's own picture processing.
 
 ## On a Mac
 

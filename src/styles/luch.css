@@ -486,3 +486,10 @@
 .sl-markdown-content table code {
 	white-space: nowrap;
 }
+
+.ways-note {
+	margin-top: 0.9rem !important;
+	font-size: 0.82rem;
+	color: var(--sl-color-gray-3);
+	text-align: center;
+}

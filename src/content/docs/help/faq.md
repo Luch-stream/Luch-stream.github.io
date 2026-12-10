@@ -16,9 +16,11 @@ Cast, AirPlay, DLNA or Miracast ([what each can do](/use/other-tvs/)).
 
 ### How fast is it, really?
 
-On a Linux laptop and an XGIMI projector over Wi-Fi, in the fast mode, we measured about 13 ms from the screen capture
-to the decoded picture: 5.5 ms to capture and encode, 2 ms on the network, 5.5 ms to decode. The display adds its own
-time on top (about 8 ms on average for a 60 Hz panel). On other hardware the numbers differ; the
+Glass to glass, filmed with a slow-motion camera: about 70 ms from a Linux laptop's screen to a projector's picture
+over Wi-Fi in the fast mode, and about 75 ms from a Mac. Luch's own part, from capture to the decoded picture, is
+about 13–15 ms (capture and encode about 5 ms, network 2–4 ms, decode 5–7 ms); the rest is the two displays, mostly the
+projector's own picture processing (its keystone correction; a TV's game mode skips much of it). On other hardware
+the numbers differ; the
 [latency lab](https://github.com/Luch-stream/luch-linux/blob/main/docs/latency-lab.md) measures yours with a phone filming
 both screens at 240 fps.
 

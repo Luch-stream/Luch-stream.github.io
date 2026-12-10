@@ -10,9 +10,9 @@ the wall.
 It works the way AirPlay and Chromecast do: the TV waits, your computer or phone finds it and you press one button.
 The difference is what is underneath.
 
-- **It is quick.** Luch is built like game streaming (Sunshine, Moonlight), not like screen casting. On a Linux laptop
-  and a projector over Wi-Fi we measured about 13 ms from capture to the decoded picture, the display itself not
-  counted.
+- **It is quick.** Luch is built like game streaming (Sunshine, Moonlight), not like screen casting. Filmed with a
+  slow-motion camera, a Linux laptop's screen reaches a projector over Wi-Fi in about 70 ms, glass to glass, and a
+  Mac's in about 75 ms. Most of that is the two displays themselves.
 - **It is open.** Every part is GPL-3.0 and lives on [GitHub](https://github.com/Luch-stream) and
   [ALT Linux Space](https://altlinux.space/Luch).
 - **It is everywhere.** Linux, Windows, macOS, Android, Steam Deck, OBS and the browser speak the same protocol.

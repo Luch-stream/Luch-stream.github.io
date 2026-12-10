@@ -19,4 +19,4 @@ Your computer serves a page, the browser opens it, and the screen and sound play
 An allowed browser is not asked again. `luchctl web` lists the allowed ones and the one waiting; *Forget* in the menu
 removes one.
 
-The delay is about 150–400 ms. The installed app on the TV is quicker and does more.
+The delay is about 150–400 ms by our estimate (not measured glass to glass). The installed app on the TV is quicker and does more.
