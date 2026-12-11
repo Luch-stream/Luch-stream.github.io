@@ -15,6 +15,7 @@ Luch is open at every layer. Pick the one that fits what you are making:
 | Mix Luch into a video pipeline | [OBS plugin internals](/integrate/obs/) |
 | Check that your platform behaves like the others | [parity tests](/integrate/parity/) |
 | Feed these docs to an LLM | [llms.txt](/integrate/llms/) |
+| Take on work that needs hardware we don't have (consoles, real TVs, GPUs) | [help wanted: needs hardware](/integrate/needs-hardware/) |
 
 Everything rests on one [protocol](/integrate/protocol/), the same for every sender and receiver: discovery over
 mDNS, a JSON control channel over TLS, and UDP media in a 24-byte header.
