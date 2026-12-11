@@ -4,26 +4,32 @@ import projector from '../assets/shots/luch-projector-poster.webp';
 import deck from '../assets/shots/luch-deck-poster.webp';
 
 interface Props {
-	lang?: 'en' | 'ru';
+	lang?: 'en' | 'ru' | 'uk';
 }
 const { lang = 'en' } = Astro.props;
-const ru = lang === 'ru';
+const pick = (en: string, ru: string, uk: string) => ({ en, ru, uk })[lang];
 const shots = [
 	{
 		img: projector,
-		alt: ru
-			? 'Экран ноутбука на проекторе через Луч'
-			: 'A laptop’s screen on a projector through Luch',
-		caption: ru
-			? 'Ноутбук с Linux и проектор XGIMI. Картинка на стене отстаёт от экрана на миллисекунды.'
-			: 'A Linux laptop and an XGIMI projector. The wall is milliseconds behind the screen.',
+		alt: pick(
+			'A laptop’s screen on a projector through Luch',
+			'Экран ноутбука на проекторе через Луч',
+			'Екран ноутбука на проєкторі через Luch'
+		),
+		caption: pick(
+			'A Linux laptop and an XGIMI projector. The wall is milliseconds behind the screen.',
+			'Ноутбук с Linux и проектор XGIMI. Картинка на стене отстаёт от экрана на миллисекунды.',
+			'Ноутбук з Linux і проєктор XGIMI. Картинка на стіні відстає від екрана на мілісекунди.'
+		),
 	},
 	{
 		img: deck,
-		alt: ru ? 'Игра со Steam Deck на телевизоре' : 'A Steam Deck game on a TV',
-		caption: ru
-			? 'Steam Deck без дока и кабелей: игра на ТВ, Deck в руках.'
-			: 'A Steam Deck with no dock and no cable: the game on the TV, the Deck in your hands.',
+		alt: pick('A Steam Deck game on a TV', 'Игра со Steam Deck на телевизоре', 'Гра зі Steam Deck на телевізорі'),
+		caption: pick(
+			'A Steam Deck with no dock and no cable: the game on the TV, the Deck in your hands.',
+			'Steam Deck без дока и кабелей: игра на ТВ, Deck в руках.',
+			'Steam Deck без дока й кабелів: гра на ТБ, Deck у руках.'
+		),
 	},
 ];
 ---

@@ -1,0 +1,59 @@
+---
+title: Показуйте що завгодно будь-де
+description: Екран, вікно, фільм чи фото на будь-якому телевізорі, проєкторі або комп’ютері вдома, із затримкою як в ігровому стрімінгу. Відкритий код.
+template: splash
+editUrl: false
+lastUpdated: false
+hero:
+  title: Luch
+  tagline: Показуйте що завгодно будь-де.
+  image:
+    file: ../../../assets/luch-mark.svg
+    alt: Luch
+  actions:
+    - text: Завантажити
+      link: /uk/install/
+      icon: download
+      variant: primary
+    - text: З чого почати
+      link: /uk/start/what-is-luch/
+      icon: right-arrow
+      variant: secondary
+---
+
+import DeviceGrid from '../../../components/DeviceGrid.astro';
+import Features from '../../../components/Features.astro';
+import Ways from '../../../components/Ways.astro';
+import Showcase from '../../../components/Showcase.astro';
+
+<p class="lede">Ваш екран, одне вікно, фільм чи пачка фотографій — на телевізорі в сусідній кімнаті. Luch працює як AirPlay і Chromecast, але він відкритий, є всюди й швидкий, як ігровий стрімінг.</p>
+
+<h2 class="section-title" id="devices">Виберіть пристрій</h2>
+<p class="section-sub">Встановіть Luch на те, з чого показуєте, і на те, на чому дивитеся. Кожна картка веде на свою сторінку встановлення.</p>
+
+<DeviceGrid lang="uk" />
+
+<h2 class="section-title" id="features">Що він уміє</h2>
+
+<Features lang="uk" />
+
+<h2 class="section-title" id="tvs">Працює з телевізорами, які у вас уже є</h2>
+<p class="section-sub">Найкраще, коли на ТБ є Luch. Немає його там? Він сам знайде інший спосіб і скаже який.</p>
+
+<Ways lang="uk" />
+
+<h2 class="section-title" id="real">Справжні кімнати, справжні екрани</h2>
+
+<Showcase lang="uk" />
+
+<div class="dev-strip not-content">
+	<div>
+		<strong>Робите щось своє?</strong>
+		<span>Один відкритий протокол, D-Bus API в Linux, <code>luchctl</code> усюди й документація, яку ваша LLM прочитає повністю.</span>
+	</div>
+	<div class="dev-links">
+		<a href="/uk/integrate/">Для розробників</a>
+		<a href="/uk/integrate/protocol/">Протокол</a>
+		<a href="/llms.txt">llms.txt</a>
+	</div>
+</div>

@@ -1,0 +1,26 @@
+---
+title: Виберіть пристрій
+description: Який Luch ставити на те, з чого показуєте, і на те, на чому дивитеся.
+---
+
+import DeviceGrid from '../../../../components/DeviceGrid.astro';
+
+Luch потрібен на обох кінцях: на пристрої, **з якого** показуєте, і на тому, **на якому** дивитеся. Обидва мають бути в
+одній мережі Wi-Fi або частина через Wi-Fi, частина кабелем від того самого роутера.
+
+<DeviceGrid lang="uk" />
+
+## Типові пари
+
+| Що ви хочете | Що ставити на відправник | Що ставити на приймач |
+|---|---|---|
+| Показати екран ноутбука на ТБ | [Windows](/uk/install/windows/), [macOS](/uk/install/macos/) або [Linux](/uk/install/linux/) | [Android TV](/uk/install/android-tv/) |
+| Грати зі Steam Deck на ТБ | [Steam Deck](/uk/install/steam-deck/) | [Android TV](/uk/install/android-tv/) |
+| Показати фото з телефона на ТБ | [Android](/uk/install/android/) | [Android TV](/uk/install/android-tv/) |
+| Надіслати відео з інтернету на ТБ | [розширення браузера](/uk/install/browser-extension/) та Luch на цьому комп’ютері | [Android TV](/uk/install/android-tv/) або Chromecast, на який нічого ставити не треба |
+| Вивести екран одного комп’ютера на інший | Luch на першому | Luch на другому, з увімкненим прийманням ([як](/uk/use/receive/)) |
+| Додати телефон чи ноутбук у трансляцію | будь-який відправник Luch | [OBS Studio](/uk/install/obs/) |
+| Показати на ТБ, на який нічого не встановити | будь-який відправник Luch | нічого: [Cast, AirPlay, DLNA, Miracast](/uk/use/other-tvs/) або [його браузер](/uk/use/web-receiver/) |
+
+iPhone та iPad: застосунок готовий (приймач, а також відправник через трансляцію екрана) і невдовзі з’явиться в App
+Store.

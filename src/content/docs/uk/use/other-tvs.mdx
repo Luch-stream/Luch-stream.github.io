@@ -1,0 +1,48 @@
+---
+title: ТБ без Luch
+description: Chromecast, Apple TV та телевізори з AirPlay, DLNA і Miracast теж працюють, і нічого встановлювати не треба.
+---
+
+import Ways from '../../../../components/Ways.astro';
+
+Телевізор у готелі, Chromecast у друга, ТБ, у магазині якого немає Luch: вони в тому самому списку, що й ваші телевізори
+з Luch, кожен зі значком способу, яким до нього дістаються. Luch сам вибирає найкращий спосіб і каже який. **Інші
+способи…** (на Mac — **Other ways…**) під телевізором показує всі способи дістатися до нього, з рядком про те, що вміє кожен.
+
+<Ways lang="uk" />
+
+
+## Що вміє кожен спосіб
+
+| | Luch | Google Cast | AirPlay | DLNA | Miracast |
+|---|---|---|---|---|---|
+| Ваш екран: затримка на нашому боці (екран ТБ додає свою) | ~15 мс; ~70 мс від скла до скла, виміряно | ~130⁠–⁠250 мс, оцінка | ~75⁠–⁠170 мс, оцінка | — | ~100⁠–⁠250 мс, оцінка |
+| Відео або посилання | так | так | так | так | — |
+| Фото | так | так | так | так | — |
+| Презентація | чітка, з лазерною указкою та малюванням | слайди картинками | слайди картинками | слайди картинками | — |
+| Звук комп’ютера | так | так | так | із запізненням на секунди | — |
+| У кого є | ТБ з Luch | Chromecast, Google TV, Android TV, деякі Sony, Philips, TCL, Vizio | Apple TV; телевізори Samsung, LG, Sony, Vizio, Roku приблизно з 2019 року | майже кожен смарт-ТБ приблизно з 2012 року | більшість телевізорів Samsung, LG, Sony та Android-приставок; Windows |
+
+Порядок, у якому Luch пробує способи для вашого екрана: Luch, Google Cast, Miracast, AirPlay, браузер телевізора. Для
+файлу: Luch, Google Cast, AirPlay, DLNA.
+
+## Першого разу
+
+- **Google TV** може потребувати ввімкнення «дозволити іншим керувати трансляцією».
+- **Apple TV, телевізори з AirPlay:** на телевізорі з’явиться код із 4 цифр, який вводять один раз. До пристроїв, які
+  показують екран лише через FairPlay від Apple (деякі проєктори), Luch дістається старим способом.
+- **DLNA:** Samsung, LG і Sony один раз запитують «дозволити цей пристрій».
+- **Miracast:** телевізор запитує «Дозволити?». Через Wi-Fi Direct (більшість Samsung та LG) Linux знаходить його
+  командою `luchctl find miracast`, а Windows відкриває власну панель *Connect* («Підключити», Win+K). Поки триває показ,
+  радіомодуль Wi-Fi зайнятий.
+
+## За платформами
+
+- **Linux:** усі способи ([докладніше](https://github.com/Luch-stream/luch-linux/blob/main/docs/other-tvs.md),
+  [AirPlay](https://github.com/Luch-stream/luch-linux/blob/main/docs/airplay.md),
+  [Miracast](https://github.com/Luch-stream/luch-linux/blob/main/docs/miracast.md)).
+- **macOS:** Google Cast, DLNA, Miracast через мережу та AirPlay, через який macOS показує екран сама
+  ([докладніше](https://github.com/Luch-stream/luch-mac/blob/main/docs/other-tvs.md)).
+- **Windows:** Google Cast, AirPlay, DLNA, Miracast через мережу та через Wi-Fi Direct
+  ([докладніше](https://github.com/Luch-stream/luch-win/blob/main/docs/other-tvs.md)).
+- **Телефон з Android:** телевізори з Cast, DLNA та AirPlay.
