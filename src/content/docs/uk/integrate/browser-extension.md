@@ -4,7 +4,7 @@ description: Протокол native messaging між розширенням Luc
 ---
 
 Розширення спілкується із застосунком Luch на тому самому комп’ютері через **native messaging host**: `luchctl` на Linux і
-macOS, `luch-win.exe` на Windows. Усі три розмовляють однаковими повідомленнями: 4 байти довжини в порядку байтів
+macOS, `luch-win.exe` на Windows. Усі три обмінюються однаковими повідомленнями: 4 байти довжини в порядку байтів
 платформи, далі JSON. Хости самі реєструються в кожному знайденому браузері (`luchctl browser install`,
 `luch-win browser install`).
 

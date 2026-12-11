@@ -1,6 +1,6 @@
 ---
 title: luchctl і CLI
-description: Кожна функція Luch із термінала - luchctl на Linux і macOS, luch-win на Windows.
+description: Кожна функція Luch із термінала — luchctl на Linux і macOS, luch-win на Windows.
 ---
 
 Усе, що роблять меню, є й у вигляді команд. `luchctl` на Linux і macOS розуміє ті самі слова; у `luch-win` на Windows —

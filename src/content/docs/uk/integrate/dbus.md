@@ -1,6 +1,6 @@
 ---
 title: D-Bus API (Linux)
-description: dev.luch.Luch1 - усе, що вміє luchd, для вашого застосунку, панелі чи віджета.
+description: dev.luch.Luch1 — усе, що вміє luchd, для вашого застосунку, панелі чи віджета.
 ---
 
 `luchd` володіє іменем **`dev.luch.Luch1`** на сеансовій шині та обслуговує один об’єкт, **`/dev/luch/Luch1`**, з одним

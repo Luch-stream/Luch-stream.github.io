@@ -1,6 +1,6 @@
 ---
 title: Як влаштований плагін OBS
-description: Як побудовано приймач Luch для OBS - ядро приймача на Rust із C ABI під плагіном на C.
+description: Як побудовано приймач Luch для OBS — ядро приймача на Rust із C ABI під плагіном на C.
 ---
 
 ```text

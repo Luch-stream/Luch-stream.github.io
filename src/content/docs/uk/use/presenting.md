@@ -8,7 +8,7 @@ description: Чіткі слайди на ТБ, нотатки й таймер �
 
 | Де | Як |
 |---|---|
-| Linux | `luchctl present talk.odp`, *Показати презентацію…* у меню GNOME або клацання правою кнопкою → *Present on …* («Презентувати на …») |
+| Linux | `luchctl present talk.odp`, *Показати презентацію…* у меню GNOME або клацання правою кнопкою → *Present on …* (презентувати на …) |
 | macOS | `luchctl present talk.pptx`, *Present…* у меню телевізора або Finder → *Quick Actions* («Швидкі дії») → **Present on TV with Luch** |
 | Windows | підменю телевізора → *Презентація…* (PDF або фото) чи `luch-win present --to <ip> talk.pdf` |
 
