@@ -15,12 +15,13 @@
 <b><img src="https://img.shields.io/badge/Docs-FFB547?style=flat-square&logo=readthedocs&logoColor=black" alt="Docs"></b>
 </p>
 
-The site is [Astro Starlight](https://starlight.astro.build/) in English and Russian, with search, `llms.txt`
+The site is [Astro Starlight](https://starlight.astro.build/) in English, Russian and Ukrainian, with search, `llms.txt`
 (`/llms.txt`, `/llms-full.txt`, `/llms-small.txt`) and every page as Markdown at `<page>/index.md`.
 
 ## Edit
 
-- Pages: `src/content/docs/` (English) and `src/content/docs/ru/` (Russian, the same paths).
+- Pages: `src/content/docs/` (English), `src/content/docs/ru/` (Russian) and `src/content/docs/uk/` (Ukrainian), the same
+  paths in each.
 - The landing page's blocks: `src/components/`; colours and layout: `src/styles/luch.css`.
 - Icons: copies of luch-linux `assets/transports/` (`src/assets/icons/`); screenshots from the apps' repositories
   and luch-site (`src/assets/shots/`).

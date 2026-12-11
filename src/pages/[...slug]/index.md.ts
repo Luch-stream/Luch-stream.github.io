@@ -12,13 +12,17 @@ export const getStaticPaths = (async () => {
 	}));
 }) satisfies GetStaticPaths;
 
-function plain(body: string): string {
+function plain(body: string, id: string): string {
+	const deviceList =
+		id === 'uk' || id.startsWith('uk/')
+			? `Список пристроїв: ${SITE}/uk/start/pick-a-device/`
+			: `See the device list: ${SITE}/start/pick-a-device/`;
 	return (
 		body
 			// MDX imports and components carry no text a reader needs.
 			.replace(/^import .*$/gm, '')
 			.replace(/^<([A-Z]\w*)[^>]*\/>\s*$/gm, (_m, name) =>
-				name === 'DeviceGrid' ? `See the device list: ${SITE}/start/pick-a-device/` : ''
+				name === 'DeviceGrid' ? deviceList : ''
 			)
 			// Site-relative links become absolute.
 			.replace(/\]\(\/(?!\/)/g, `](${SITE}/`)
@@ -31,6 +35,6 @@ function plain(body: string): string {
 export const GET: APIRoute = ({ props }) => {
 	const { entry } = props as { entry: Awaited<ReturnType<typeof getCollection<'docs'>>>[number] };
 	const { title, description } = entry.data;
-	const text = `# ${title}\n\n${description ? `> ${description}\n\n` : ''}${plain(entry.body ?? '')}\n`;
+	const text = `# ${title}\n\n${description ? `> ${description}\n\n` : ''}${plain(entry.body ?? '', entry.id)}\n`;
 	return new Response(text, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
 };
