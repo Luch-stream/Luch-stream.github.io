@@ -18,18 +18,24 @@ them.**
 Always attach: the device models and firmware or OS versions, Luch's version or commit on every end, the logs of the
 run, and a photo or video where the result is on a screen.
 
+**Where to report:** each item names its repository; open the issue there (search first: there may be one already).
+A result with no code change is done when it is posted there with the evidence; a fix goes in a pull request, as the
+[rules](/integrate/needs-hardware/#status) say.
+
 ## Linux: encoding on NVIDIA GPUs
 
 **What:** luchd and luch-kms (the fast mode) encode with NVENC on an NVIDIA GPU where VA-API encodes nothing; luch-kms
 says NVIDIA's failures in words instead of stalling. Built from the code and NVIDIA's documentation, never run on an
 NVIDIA card. Repository: [luch-linux](https://github.com/Luch-stream/luch-linux).
 
+**Report in:** luch-linux.
+
 **Steps:**
 
 1. A computer with an NVIDIA GPU and NVIDIA's proprietary driver; note `nvidia-smi`'s driver version. Once on GNOME
    (Wayland), once on KDE Plasma (Wayland), and on X11 if you use it.
-2. Install Luch the usual way ([install](/install/linux/)); also the Flatpak if you use it (its FFmpeg is built with
-   NVENC).
+2. Install Luch the usual way ([install](/install/linux/)); also the Flatpak if you use it (built in
+   [luch-deck](https://github.com/Luch-stream/luch-deck), its FFmpeg with NVENC).
 3. `luchctl mirror "<TV>" fast`, then `luchctl stats "<TV>"`: note the encoder and codec named.
 4. The same in the portal's mode (`luchctl mirror "<TV>" monitor`, through the desktop's screen-sharing portal).
 5. Each for 10 minutes with motion (a video full screen), then `luchctl stop`.
@@ -46,6 +52,8 @@ no stall; nothing in the log about a silent failure; when something cannot work,
 vapostproc… to …" (crash reports from AMD machines on ALT and CachyOS). luchd now asks for linear NV12 the way
 GStreamer spells it, and if the GPU's converter still will not link, steps down to H.264 on the CPU instead of failing.
 Tested only in code and against the reports.
+
+**Report in:** luch-linux.
 
 **Steps:**
 
@@ -64,6 +72,8 @@ CPU; no "could not link" error in the log, and no automatic crash report about i
 have Miracast too. Only ever run against a fake sink and on simulated radios (mac80211_hwsim). Full plan with the
 expected log lines: luch-linux's [docs/miracast.md, "Real-device test plan"](https://github.com/Luch-stream/luch-linux/blob/main/docs/miracast.md#real-device-test-plan)
 and [docs/wifi-direct.md](https://github.com/Luch-stream/luch-linux/blob/main/docs/wifi-direct.md).
+
+**Report in:** luch-linux (results from the Mac or Windows: luch-mac, luch-win).
 
 **Steps (Linux, a Samsung TV, Screen Mirroring):**
 
@@ -91,6 +101,8 @@ wpa_supplicant versions, the logs, a photo of the TV, the time to picture, and a
 **What:** Luch's senders treat a Windows 11 PC with the optional *Wireless Display* feature (the *Connect* app) as an
 MS-MICE sink, with or without a PIN. Never run against real Windows.
 
+**Report in:** luch-linux (results from the Mac or Windows: luch-mac, luch-win).
+
 **Steps:**
 
 1. Windows 11: Settings → System → Optional features → add *Wireless Display*; open *Connect*. First with "require
@@ -112,6 +124,8 @@ cleanly; the PIN way works, the wrong PIN is told as wrong. Note whether the pic
 **What:** on the phone app's TVs page, pulling down to refresh also searches over Wi-Fi Direct for Miracast screens,
 ends the search by itself, and leaves a TV's own group alone. Tested on emulators, which have no Wi-Fi Direct.
 Repository: [luch-android](https://github.com/Luch-stream/luch-android).
+
+**Report in:** luch-android.
 
 **Steps:**
 
@@ -136,6 +150,8 @@ new tries for a while after wrong codes"). Senders: luchd (`luchctl pair`, Luch'
 menus), luch-win, the Mac app. Built against a fake Apple TV and the documented protocol; the code on a real LG was
 never typed. Details: luch-linux's [docs/airplay.md](https://github.com/Luch-stream/luch-linux/blob/main/docs/airplay.md).
 
+**Report in:** the sender's repository: luch-linux, luch-win or luch-mac.
+
 **Steps:**
 
 1. An LG webOS TV with AirPlay, set in its AirPlay settings to ask for a code each time (the menu's name differs
@@ -158,6 +174,8 @@ screenshots of what each sender said.
 **What:** the phone app draws from edge to edge: transparent system bars, pages under them and under the camera
 cutout, buttons kept clear of them. Checked on emulators only.
 
+**Report in:** luch-android.
+
 **Steps:**
 
 1. Phones with a punch-hole camera, a notch, and a waterfall (curved-edge) screen if you have them; gesture navigation
@@ -178,6 +196,8 @@ icons readable in the light theme on every version; backgrounds go under the bar
 (AWDL) when they share no network, by link-local IPv6 on `awdl0`. Proven on loopback only. Repository:
 [luch-mac](https://github.com/Luch-stream/luch-mac) ([docs/finding.md](https://github.com/Luch-stream/luch-mac/blob/main/docs/finding.md)).
 
+**Report in:** luch-mac.
+
 **Steps:**
 
 1. A Mac with Luch.app and an iPhone or iPad with Luch's iOS app (not on the App Store yet: build it from `ios/` with
@@ -197,6 +217,8 @@ latency count.
 **What:** a sender whose screen is in HDR sends HDR10 (HEVC Main10, PQ, BT.2020) when the receiver says its display
 shows it, and the system's SDR rendering otherwise (PROTOCOL.md section 4, the rule in the parity spec `hdr.json`).
 The Android receiver tells its decoder the colour. Never seen on a real HDR screen at both ends.
+
+**Report in:** the sender's repository (luch-linux, luch-win, luch-mac); the receiver's side, luch-android.
 
 **Steps:**
 
@@ -221,6 +243,8 @@ lists them: the capture on a real desktop (PulseAudio and `LUCH_AUDIO_CAPTURE=pi
 `luch-recv`, Bluetooth sinks, and in-step playback on a real output. On Android, the AAudio output's reported delay
 has not been checked against a microphone.
 
+**Report in:** luch-linux (luch-recv, capture), luch-android (the TV's output).
+
 **Steps:** mirror with sound to each receiver (Android TV, `luch-recv`, a Bluetooth speaker on Linux); play a click
 track or a clapper video; film the screen and record the speaker at 240 fps; 30 minutes of music.
 
@@ -237,6 +261,8 @@ TVs were not in them. Each repository has a step-by-step plan:
 [luch-mac docs/other-tvs.md, "Real-device test plan"](https://github.com/Luch-stream/luch-mac/blob/main/docs/other-tvs.md#real-device-test-plan)
 and [luch-win docs/other-tvs.md](https://github.com/Luch-stream/luch-win/blob/main/docs/other-tvs.md#what-is-still-windows-only-and-needs-a-real-pc-and-tv)
 (`luch-win other` lists TVs without Luch and shows to one from a console).
+
+**Report in:** luch-mac, luch-win.
 
 **Pass and attach:** as each plan says; at least the device model, the way taken, time to picture, sound in step, and
 the logs.

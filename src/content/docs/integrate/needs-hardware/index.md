@@ -8,7 +8,8 @@ with a certain screen. The maintainer does not have these devices, so he cannot 
 That work is **parked** here until someone who has the device takes it on and proves it live.
 
 Contributions written with the help of an AI coding agent are welcome, **if you prove on your own hardware that
-they work**. Open an issue or a draft pull request first; the maintainer will help with the plan and with prompts.
+they work**. Open an issue first, in the repository each item names, or a draft pull request; the maintainer will
+help with the plan and with prompts.
 
 The parked items:
 
@@ -24,8 +25,8 @@ The parked items:
   Without the device, say so and stop: a change that only passes on fakes stays parked.
 - **Never claim it works without the live checks.** "Builds", "tests pass" and "works against the fake" are not
   "works". Write what was run on which device, and what was not.
-- Read the repository's own `AGENTS.md` and `docs/` before changing it: they say how to build, what to test and
-  what is easy to get wrong.
+- Read the repository's own `AGENTS.md` (and `CONTRIBUTING.md` where there is one), `README.md` and `docs/` before
+  changing it: they say how to build, what to test and what is easy to get wrong.
 
 ## Status
 
@@ -35,14 +36,16 @@ The parked items:
 | **taken** | someone with the hardware said so in its issue or a draft pull request |
 | **verified** | the live checks below passed on real hardware, with the evidence in the pull request |
 
-An item leaves this section when its pull request is merged with the evidence attached.
+An item leaves this section when its pull request is merged with the evidence attached. For an item that needs no
+code change (a check that passes as it is), the evidence goes in the item's issue instead; when the maintainer has
+read it, he marks the item verified and removes it from these pages.
 
 ## How to build it: tests first
 
 - **Schema first.** A new message or field in the wire protocol goes into luch-android's
   [PROTOCOL.md](https://github.com/Luch-stream/luch-android/blob/main/PROTOCOL.md) and its JSON Schemas in
-  [protocol/schema](https://github.com/Luch-stream/luch-android/tree/main/protocol/schema) (with `check.py` and
-  `sync.sh` there) before any code. The order is luch-android, then luch-linux, then luch-mac and luch-win.
+  [protocol/schema](https://github.com/Luch-stream/luch-android/tree/main/protocol/schema) before any code
+  (`protocol/check.py` checks them; `protocol/sync.sh` copies them to the other repositories). The order is luch-android, then luch-linux, then luch-mac and luch-win.
 - **Red before green.** Write the test that fails, then the code that makes it pass. Protocol parsing, state
   machines and anything that can run without the device get plain unit tests (JVM on Android, `cargo test` in the
   Rust repositories, XCTest on the Mac); the device-facing part gets a fake on 127.0.0.1 that speaks the real
@@ -73,8 +76,8 @@ luch-recv, luch-win, the OBS plugin's core) and Swift (Mac). So the default is:
 | [Greenlight](https://github.com/unknownskl/greenlight) (Xbox) | MIT (`LICENSE`, default branch `main-v2`) | compatible: code may be reused with its copyright notice kept; still, port rather than copy |
 | [xal-node](https://github.com/unknownskl/xal-node), [xbox-webapi-node](https://github.com/unknownskl/xbox-webapi-node) (Greenlight's sign-in and Xbox API libraries) | MIT | the same |
 | [xbox-xcloud-player](https://github.com/unknownskl/xbox-xcloud-player) | `package.json` says MIT, but the repository has no `LICENSE` file | treat as reference only |
-| [chiaki-ng](https://github.com/streetpea/chiaki-ng) (PlayStation) | AGPL-3.0-**only** with an OpenSSL exception (`COPYING`, `LICENSES/AGPL-3.0-only-OpenSSL.txt`, `SPDX-License-Identifier: LicenseRef-AGPL-3.0-only-OpenSSL` in the sources) | combinable with GPL-3.0 code (see below), but the combination then carries the AGPL's network clause; reimplementing is the default |
-| [SysDVR](https://github.com/exelix11/SysDVR) (Switch) | GPL-2.0 (`LICENSE` is GPLv2; no "or later" in the sources) | treat as GPL-2.0-only, which is **not** compatible with GPL-3.0: don't copy its code; implement from its [protocol.md](https://github.com/exelix11/SysDVR/blob/master/protocol.md) |
+| [chiaki-ng](https://github.com/chiaki-ng/chiaki-ng) (PlayStation) | AGPL-3.0-**only** with an OpenSSL exception (`COPYING`, `LICENSES/AGPL-3.0-only-OpenSSL.txt`, `SPDX-License-Identifier: LicenseRef-AGPL-3.0-only-OpenSSL` in the sources) | combinable with GPL-3.0 code (see below), but the combination then carries the AGPL's network clause; reimplementing is the default |
+| [SysDVR](https://github.com/exelix11/SysDVR) (Switch) | GPL-2.0 (`LICENSE` is GPLv2; the sources carry no licence notice) | the cautious reading is GPL-2.0-only, which is **not** compatible with GPL-3.0: don't copy its code; implement from its [protocol.md](https://github.com/exelix11/SysDVR/blob/master/protocol.md) and the layouts in its headers |
 
 **GPL and AGPL together.** Section 13 of the GPLv3 and section 13 of the AGPLv3 both explicitly allow combining code
 under the two licences into one work. Each part keeps its own licence: Luch's stays GPL, the AGPL part stays AGPL,
@@ -141,7 +144,8 @@ the pull request.
 
 ## What the maintainer checks without the hardware
 
-- CI is green on every repository the change touches, on both forges.
+- CI is green on every repository the change touches. Make GitHub's CI green in your pull request; the maintainer
+  checks the mirror's on altlinux.space.
 - The parity scenario reads right and runs where the platform has a driver.
 - Code review: the protocol is ported, not pasted; licences are respected; no secret is logged; the code fits the
   repository's `AGENTS.md`.
