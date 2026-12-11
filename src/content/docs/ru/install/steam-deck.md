@@ -7,7 +7,7 @@ description: Установите Луч на Steam Deck и играйте на 
 руках, а игра на большом экране.
 
 <div class="downloads">
-  <a href="https://github.com/Luch-stream/luch-linux/releases/download/deck-latest/Install-Luch.desktop">Скачать ярлык Install Luch</a>
+  <a href="https://github.com/Luch-stream/luch-linux/releases/download/deck-latest/Install-Luch.desktop">Скачать ярлык «Установить Луч»</a>
   <a href="https://github.com/Luch-stream/luch-deck">Исходники</a>
 </div>
 
@@ -18,7 +18,7 @@ description: Установите Луч на Steam Deck и играйте на 
 1. **Перейдите в режим рабочего стола:** кнопка Steam → *Питание* → *Перейти на рабочий стол*.
 2. **Задайте пароль**, если у Deck его нет (из коробки его нет): откройте Konsole и наберите `passwd`. Он понадобится
    один раз, при установке.
-3. **Скачайте ярлык Install Luch** ([ярлык](https://github.com/Luch-stream/luch-linux/releases/download/deck-latest/Install-Luch.desktop))
+3. **Скачайте ярлык «Установить Луч»** ([ярлык](https://github.com/Luch-stream/luch-linux/releases/download/deck-latest/Install-Luch.desktop))
    в браузере Deck. Это маленький ярлык, как у Decky Loader: он скачивает Flatpak Луча (`toxblh.luch.Luch`, около
    8 МБ) с GitHub, а если GitHub недоступен, с ALS, проверяет контрольную сумму и запускает настройку.
 4. **Запустите его двойным щелчком** в «Загрузках». Один раз введите пароль Deck. В окне видны шаги: Decky Loader

@@ -7,7 +7,7 @@ description: Один экран или одна песня сразу на не
 
 | Где | Как |
 |---|---|
-| Linux, GNOME | Luch → **Show on several TVs…** (когда приёмников два или больше) |
+| Linux, GNOME | Луч → **Show on several TVs…** (когда приёмников два или больше) |
 | macOS | **Play on Several TVs…** в меню |
 | Windows | **Play on Several TVs…** в меню |
 | Терминал | `luchctl group …` (Linux, macOS), `luch-win group …` (Windows) |
