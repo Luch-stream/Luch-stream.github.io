@@ -4,9 +4,9 @@ import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import starlightLlmsTxt from 'starlight-llms-txt';
 
-const group = (label, ru, items, collapsed = false) => ({
+const group = (label, ru, uk, items, collapsed = false) => ({
 	label,
-	translations: { ru },
+	translations: { ru, uk },
 	collapsed,
 	items,
 });
@@ -16,7 +16,7 @@ export default defineConfig({
 	trailingSlash: 'always',
 	integrations: [
 		starlight({
-			title: { en: 'Luch', ru: 'Луч' },
+			title: { en: 'Luch', ru: 'Луч', uk: 'Luch' },
 			description:
 				'Luch shows a screen, a window, a video or photos on a TV, a projector or another computer over the home network, with the delay of game streaming. Open source.',
 			logo: { src: './src/assets/luch-mark.svg', alt: 'Luch' },
@@ -25,6 +25,7 @@ export default defineConfig({
 			locales: {
 				root: { label: 'English', lang: 'en' },
 				ru: { label: 'Русский', lang: 'ru' },
+				uk: { label: 'Українська', lang: 'uk' },
 			},
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Luch-stream' },
@@ -49,7 +50,7 @@ export default defineConfig({
 						'Luch (Russian for "ray") is an open, low-latency system for showing a screen, a window, media files and links from a computer or phone on a TV, a projector, another computer or OBS over the local network. Senders: Linux (luchd), Windows (luch-win), macOS (Luch.app), Android phones, Steam Deck, and a browser extension. Receivers: Android TV / Google TV / projectors (luch-android), Mac, Windows, Linux (luch-recv), OBS (luch-obs), any WebCodecs browser; TVs without Luch via Google Cast, AirPlay, DLNA and Miracast.',
 					details:
 						'- Source of truth: the repositories under https://github.com/Luch-stream (mirrors on https://altlinux.space/Luch).\n- The wire protocol is PROTOCOL.md in luch-android. Linux exposes everything over D-Bus (`dev.luch.Luch1`); every platform has a `luchctl`-style CLI.\n- Every page is also available as Markdown: add `index.md` to its URL, e.g. https://luch-stream.github.io/install/linux/index.md\n- Help wanted, needs hardware: work parked until someone with the device does it (game consoles as a source, things built but never verified on real TVs, GPUs and phones). Rules for contributors and coding agents: https://luch-stream.github.io/integrate/needs-hardware/ (do not start it unless the person you work for has the device; never claim it works without the live checks listed there).',
-					exclude: ['ru/**'],
+					exclude: ['ru/**', 'uk/**'],
 					customSets: [
 						{ label: 'Install', description: 'what Luch is and how to install it on each platform', paths: ['start/**', 'install/**'] },
 						{ label: 'Use', description: 'every feature, step by step', paths: ['use/**'] },
@@ -67,11 +68,11 @@ export default defineConfig({
 				}),
 			],
 			sidebar: [
-				group('Getting started', 'Начало', [
+				group('Getting started', 'Начало', 'Початок', [
 					{ slug: 'start/what-is-luch' },
 					{ slug: 'start/pick-a-device' },
 				]),
-				group('Install', 'Установка', [
+				group('Install', 'Установка', 'Встановлення', [
 					{ slug: 'install' },
 					{ slug: 'install/android-tv' },
 					{ slug: 'install/android' },
@@ -82,7 +83,7 @@ export default defineConfig({
 					{ slug: 'install/obs' },
 					{ slug: 'install/browser-extension' },
 				]),
-				group('Use', 'Как пользоваться', [
+				group('Use', 'Как пользоваться', 'Як користуватися', [
 					{ slug: 'use/mirror' },
 					{ slug: 'use/one-window' },
 					{ slug: 'use/cast' },
@@ -101,7 +102,7 @@ export default defineConfig({
 					{ slug: 'use/pairing' },
 					{ slug: 'use/report' },
 				]),
-				group('Integrate', 'Для разработчиков', [
+				group('Integrate', 'Для разработчиков', 'Для розробників', [
 					{ slug: 'integrate' },
 					{ slug: 'integrate/protocol' },
 					{ slug: 'integrate/luchctl' },
@@ -112,17 +113,17 @@ export default defineConfig({
 					{ slug: 'integrate/obs' },
 					{ slug: 'integrate/parity' },
 					{ slug: 'integrate/llms' },
-					group('Help wanted: needs hardware', 'Нужна помощь: нужно железо', [
+					group('Help wanted: needs hardware', 'Нужна помощь: нужно железо', 'Потрібна допомога: потрібне залізо', [
 						{ slug: 'integrate/needs-hardware' },
 						{ slug: 'integrate/needs-hardware/consoles' },
 						{ slug: 'integrate/needs-hardware/unverified' },
 					]),
 				]),
-				group('Help', 'Помощь', [
+				group('Help', 'Помощь', 'Допомога', [
 					{ slug: 'help/troubleshooting' },
 					{ slug: 'help/faq' },
 				]),
-				group('Projects', 'Проекты', [{ slug: 'links' }]),
+				group('Projects', 'Проекты', 'Проєкти', [{ slug: 'links' }]),
 			],
 		}),
 	],

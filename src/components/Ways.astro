@@ -10,7 +10,7 @@ import dlna from '../assets/icons/ways/way-dlna.svg';
 import browser from '../assets/icons/ways/way-browser.svg';
 
 interface Props {
-	lang?: 'en' | 'ru';
+	lang?: 'en' | 'ru' | 'uk';
 }
 const { lang = 'en' } = Astro.props;
 const icons = { luch, cast, miracast, airplay, browser, dlna } as const;
@@ -23,12 +23,14 @@ const lines: Record<string, Record<string, string>> = {
 	luch: {
 		en: 'Luch on the TV: the lowest delay (about 70 ms glass to glass, measured), everything works',
 		ru: 'Луч на ТВ: самая малая задержка (около 70 мс от стекла до стекла, замер), работает всё',
+		uk: 'Luch на ТБ: найменша затримка (близько 70 мс від скла до скла, виміряно), працює все',
 	},
 };
-const note =
-	lang === 'ru'
-		? 'Время для Луча замерено камерой от экрана до экрана. Для других способов это наша оценка задержки на стороне отправителя: экран ТВ добавляет своё.'
-		: 'The time for Luch is measured with a camera, screen to screen. For the other ways it is our estimate of the sender’s side: the TV’s display adds its own.';
+const note = {
+	en: 'The time for Luch is measured with a camera, screen to screen. For the other ways it is our estimate of the sender’s side: the TV’s display adds its own.',
+	ru: 'Время для Луча замерено камерой от экрана до экрана. Для других способов это наша оценка задержки на стороне отправителя: экран ТВ добавляет своё.',
+	uk: 'Час для Luch виміряно камерою від екрана до екрана. Для інших способів це наша оцінка затримки на боці відправника: екран ТБ додає свою.',
+}[lang];
 ---
 
 <ul class="ways not-content">
