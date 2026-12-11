@@ -30,6 +30,8 @@ luch-kms словами каже про збої NVIDIA, а не завмира�
 
 **Куди писати:** luch-linux.
 
+**Issue:** [luch-linux#32](https://github.com/Luch-stream/luch-linux/issues/32)
+
 **Кроки:**
 
 1. Комп'ютер із відеокартою NVIDIA і пропрієтарним драйвером NVIDIA; запишіть версію драйвера з `nvidia-smi`. Один
@@ -56,6 +58,8 @@ vapostproc… to …» (звіти про збої з машин на AMD під
 
 **Куди писати:** luch-linux.
 
+**Issue:** [luch-linux#33](https://github.com/Luch-stream/luch-linux/issues/33)
+
 **Кроки:**
 
 1. Відеокарта AMD із Mesa (radeonsi) і, якщо можете, свіжа Intel. Запишіть `vainfo` і версію Mesa.
@@ -77,6 +81,8 @@ vapostproc… to …» (звіти про збої з машин на AMD під
 і [docs/wifi-direct.md](https://github.com/Luch-stream/luch-linux/blob/main/docs/wifi-direct.md) у luch-linux.
 
 **Куди писати:** luch-linux (результати з Mac чи Windows: luch-mac, luch-win).
+
+**Issue:** [luch-linux#34](https://github.com/Luch-stream/luch-linux/issues/34)
 
 **Кроки (Linux, ТБ Samsung, Screen Mirroring):**
 
@@ -107,6 +113,8 @@ wpa_supplicant, журнали, фото ТБ, час до картинки і, 
 
 **Куди писати:** luch-linux (результати з Mac чи Windows: luch-mac, luch-win).
 
+**Issue:** [luch-linux#35](https://github.com/Luch-stream/luch-linux/issues/35)
+
 **Кроки:**
 
 1. Windows 11: Параметри → Система → Додаткові компоненти → додати *Бездротовий дисплей*; відкрийте *Підключитися*.
@@ -130,6 +138,8 @@ Direct, сам завершує пошук і не чіпає власну гр�
 [luch-android](https://github.com/Luch-stream/luch-android).
 
 **Куди писати:** luch-android.
+
+**Issue:** [luch-android#9](https://github.com/Luch-stream/luch-android/issues/9)
 
 **Кроки:**
 
@@ -157,6 +167,8 @@ Luch `luch-gui`, меню робочих столів), luch-win, застосу
 
 **Куди писати:** репозиторій відправника: luch-linux, luch-win або luch-mac.
 
+**Issue:** [luch-linux#36](https://github.com/Luch-stream/luch-linux/issues/36)
+
 **Кроки:**
 
 1. ТБ LG з webOS і AirPlay, у налаштуваннях AirPlay якого ввімкнено «запитувати код щоразу» (назва пункту меню
@@ -181,6 +193,8 @@ Luch `luch-gui`, меню робочих столів), luch-win, застосу
 
 **Куди писати:** luch-android.
 
+**Issue:** [luch-android#10](https://github.com/Luch-stream/luch-android/issues/10)
+
 **Кроки:**
 
 1. Телефони з камерою в отворі, із «чубчиком» і з екраном-водоспадом (загнуті краї), якщо є; навігація жестами й
@@ -201,6 +215,8 @@ Luch `luch-gui`, меню робочих столів), luch-win, застосу
 [luch-mac](https://github.com/Luch-stream/luch-mac) ([docs/finding.md](https://github.com/Luch-stream/luch-mac/blob/main/docs/finding.md)).
 
 **Куди писати:** luch-mac.
+
+**Issue:** [luch-mac#2](https://github.com/Luch-stream/luch-mac/issues/2)
 
 **Кроки:**
 
@@ -223,6 +239,8 @@ Luch `luch-gui`, меню робочих столів), luch-win, застосу
 Приймач на Android повідомляє декодеру колір. На справжньому HDR-екрані з обох боків жодного разу не бачили.
 
 **Куди писати:** репозиторій відправника (luch-linux, luch-win, luch-mac); бік приймача — luch-android.
+
+**Issue:** [luch-linux#38](https://github.com/Luch-stream/luch-linux/issues/38)
 
 **Кроки:**
 
@@ -248,6 +266,8 @@ SDR-картинка (з тональним відображенням, не с�
 
 **Куди писати:** luch-linux (luch-recv, захоплення), luch-android (вихід ТБ).
 
+**Issue:** [luch-linux#37](https://github.com/Luch-stream/luch-linux/issues/37)
+
 **Кроки:** покажіть екран зі звуком на кожен приймач (Android TV, `luch-recv`, колонка Bluetooth у Linux); увімкніть
 доріжку з клацаннями або відео з хлопавкою; зніміть екран і запишіть колонку на 240 кадрів/с; 30 хвилин музики.
 
@@ -266,6 +286,8 @@ WASAPI і справжні ТБ у них не брали участі. У ко�
 (`luch-win other` перелічує ТБ без Luch і показує на один із них із консолі).
 
 **Куди писати:** luch-mac, luch-win.
+
+**Issue:** [luch-mac#3](https://github.com/Luch-stream/luch-mac/issues/3), [luch-win#4](https://github.com/Luch-stream/luch-win/issues/4)
 
 **Успіх і що додати:** як сказано в кожному плані; щонайменше модель пристрою, вибраний спосіб, час до картинки, звук
 у такт і журнали.

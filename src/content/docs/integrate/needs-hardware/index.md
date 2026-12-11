@@ -99,14 +99,17 @@ copy protection.
 Console streaming needs the person's console account: a Microsoft account for Xbox, a PSN account ID and a
 registration key for PlayStation.
 
-- Tokens, keys, account IDs and gamertags stay **on the device that uses them**, in its protected storage (Android's
-  keystore-backed storage, the macOS keychain, the Windows credential store, a 0600 file on Linux).
+- Tokens, keys, account IDs and gamertags stay **on the device that holds them**, in its protected storage (Android's
+  keystore-backed storage, the macOS keychain, the Windows credential store, the Secret Service on Linux).
 - **Never in logs, crash reports or GlitchTip events**, never in screenshots, test fixtures or the pull request. Log
   that a token exists or expired, never its value. Luch's crash reports are sent automatically: check what yours put
   there.
-- A Luch sender never gets them: the console session belongs to the receiver that started it.
-- Sign-in goes to the vendor's own pages (for example Microsoft's device-code sign-in), never through a form of ours
-  that takes a password.
+- They move to another of the person's Luch devices only over the paired, encrypted channel, after the person
+  confirms it on the device that holds them, and by default as a token for one session only: see
+  [Console accounts](/integrate/needs-hardware/consoles/#console-accounts-where-to-sign-in-and-how-credentials-move).
+  A device that relays Luch traffic never logs them.
+- Sign-in happens on a phone or computer, on the vendor's own pages (for example Microsoft's device-code sign-in),
+  never on a TV and never through a form of ours that takes a password.
 
 ## The live checks, on your own hardware
 

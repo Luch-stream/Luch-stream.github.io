@@ -33,18 +33,95 @@ it already reads gamepads, and chiaki-ng has an Android client to read for refer
 
 Rules for all of them:
 
-- **No change to Luch's wire protocol** is needed for a receiver to pull from a console. If one becomes needed (a
-  sender starting a console stream on a TV, say), it goes into PROTOCOL.md and the schema first.
+- **Pulling from a console needs no change to Luch's wire protocol**; handing a console account from a phone or
+  computer to the receiver does, and it goes into PROTOCOL.md and the schema first
+  ([Console accounts](#console-accounts-where-to-sign-in-and-how-credentials-move)).
 - The console client is its own module with its own tests: the protocol's framing, crypto and state machine are
   tested against specified bytes and a fake console on 127.0.0.1, without the device. Test data must be synthetic,
   or a capture regenerated with dummy keys and IDs: a real capture holds tokens, account IDs and keys, and none may
   go into the repository.
-- Account data stays on the receiver, never logged ([Privacy](/integrate/needs-hardware/#privacy-accounts-and-tokens-stay-on-the-device)).
+- Account data is signed in for on a phone or computer, kept in each device's keychain, moved only as
+  [Console accounts](#console-accounts-where-to-sign-in-and-how-credentials-move) says, and never logged
+  ([Privacy](/integrate/needs-hardware/#privacy-accounts-and-tokens-stay-on-the-device)).
 - Open the item's issue in **luch-android** (the first receiver), and name the console in its title.
 - All three routes are unofficial clients of the console makers' services, and the Switch one needs custom
-  firmware. The maintainer decides, in the issue, what Luch ships; settle that before the code.
+  firmware. For Xbox the maintainer has approved Greenlight's way of signing in (below); for the others he
+  decides, in the issue, what Luch ships: settle that before the code.
+
+## Console accounts: where to sign in and how credentials move
+
+Xbox needs the person's Microsoft account; PlayStation needs their PSN account ID and the keys from registering a
+device with the console. The design below is decided; build it as written, and raise a change in the issue first.
+
+**Where to sign in:** on a phone or a computer with Luch, where it is convenient and safe: Microsoft's own sign-in
+page (the device-code flow, or the system browser), the PSN sign-in the same way. **Never type a Microsoft or PSN
+password on a TV**, and never in a form of Luch's: the TV only ever gets what the steps below give it.
+
+**Where credentials are kept:** in the operating system's keychain or keystore on each device (Android's
+keystore-backed storage, the macOS and iOS keychain, the Windows credential store, the Secret Service on Linux).
+A device without one keeps them in memory only, and cannot be given a persistent credential.
+
+**Handing them to another device.** A TV may belong to someone else (a friend's, a hotel's), so a receiver does not
+get the person's account by default:
+
+- They move **only to another of the person's Luch devices, over the paired, encrypted Luch channel** (TLS after
+  pairing, PROTOCOL.md 3a), never over the plain port or in a QR code. The credential inside the message is also
+  **sealed to the receiver's pinned pairing key**, so a device that relays the traffic sees only ciphertext.
+- **The device that holds them asks, every time**, in its own interface: "Give *<device>* access to your Xbox
+  account?" (or PSN). *<device>* comes from the holder's own pairing record: the name the receiver had when it was
+  paired, and the date it was paired, never a name sent at that moment. No answer is a no. A request from a device
+  that is not paired gets no prompt at all; one prompt at a time per receiver, and after a refusal that receiver's
+  requests are dropped without a prompt for a while (10 minutes).
+- **By default the receiver gets only a short-lived token for this one session:** for Xbox the streaming token the
+  session needs, never the Microsoft refresh token. It is kept in memory and dropped when the session ends. It
+  cannot be recalled: a stolen one works until it expires (Microsoft sets that, on the order of hours; measure it
+  and write it in the issue), and signing out everywhere does not end it. Better still, where it works: the holder does the
+  session setup itself and hands the TV only what the WebRTC session needs, no token at all; try that first and say
+  in the issue whether it works. If a session outlasts its token, the holder sends a fresh one
+  only while it is connected and the person is still sharing; the session ends when they stop.
+- **A refresh token is stored on a device only when the person marks it as their own** in that same confirmation: a
+  separate choice, off by default, that needs the holder unlocked again (its PIN, password or biometrics). Say
+  plainly there that it is full sign-in to the account (profile, messages, purchases), not streaming only. The
+  receiver cannot ask for that: the scope is chosen on the holder, never taken from the receiver's message. A
+  receiver whose pairing key changed is a new device and is asked about again. A stored account is used only from
+  the receiver's own interface, never started by another paired sender.
+- **Revoke:** the holding device lists the devices it has given access to; "Forget" sends a revoke and deletes what
+  the device kept, and a device marked as own also loses its stored refresh token. A device that is offline stays
+  listed as "revoke pending", and the revoke is sent again on each connection until the device confirms it. A
+  revoke cannot recall a token that a dishonest receiver kept: for a lost or untrusted device, also sign out of all
+  sessions on the account's own page (Microsoft's security settings), which ends its refresh tokens.
+- **PSN works the same way**, with one difference to say in the prompt: the account ID and the registration keys do
+  not expire, so "this session only" rests on the receiver forgetting them, and the only sure revoke is removing the
+  registration on the console, which cuts off the holder too. For a receiver that is not the person's own, the prompt
+  offers first to **register that TV with the console itself** (its own PIN, its own registration, removable in the
+  console's remote-play settings) instead of handing over the holder's keys.
+
+**For the protocol (part of the console work, schema first):** new messages on the control channel, added to
+PROTOCOL.md and luch-android's `protocol/schema` before any code, in the order the rules give (Android, then Linux,
+then Mac and Windows):
+
+- a **request** from the receiver, naming the service (`xbox` or `psn`) and a fresh nonce, and nothing else;
+- the **offer** from the holder, sent only after the person said yes: the service, the **scope** (`session` or
+  `persistent`), the credential sealed to the receiver's key, its expiry, the request's nonce and the receiver's
+  pinned key fingerprint. A receiver ignores an offer it did not request, or with a nonce it has seen;
+- the receiver's **accept** (or refusal, with the reason), echoing the nonce, after it has put the credential where
+  the scope says;
+- a **revoke** from the holder that granted it (from no other device), which the receiver confirms after deleting
+  everything it kept.
+
+The names are settled in the schema. A **luch-parity scenario** covers it with fake credentials: an offer with each
+scope, a receiver that asks for `persistent` and gets `session`, a refusal and the quiet period after it, an expiry,
+a revoke that empties the receiver's store, a revoke to an offline receiver delivered on reconnect, a request from
+an unpaired device that gets nothing, a replayed or unrequested offer that is ignored, a relayed path that shows no
+plaintext, and a check that no credential value appears in any log the run wrote.
+
+**Privacy rules:** no token, key, account ID or gamertag in logs, crash reports, GlitchTip events, screenshots, test
+fixtures or pull requests; log only that a credential was offered, accepted, expired or revoked. A device that relays
+Luch traffic for others (a sender in the middle, a bridge) forwards these messages without logging them.
 
 ## Xbox, through Greenlight's protocol
+
+**Issue:** [luch-android#7](https://github.com/Luch-stream/luch-android/issues/7)
 
 **Upstream:** [unknownskl/greenlight](https://github.com/unknownskl/greenlight), an open-source xCloud and Xbox home
 streaming client in TypeScript (desktop app; runs on Linux, macOS, Windows and Steam Deck). Default branch `main-v2`,
@@ -80,16 +157,17 @@ must allow remote play (the Xbox's remote-features setting), and the person sign
 - The hard part is the WebRTC stack on the receiver. Options to weigh in the issue before writing code: a WebRTC
   library built from source (F-Droid accepts no prebuilt native code; the `fdroid` flavour must still build), or a
   Rust WebRTC stack shared with luch-recv. Measure the latency it adds against the console's own app.
-- Sign-in: the device-code flow fits a TV (a code and a link on the screen, the person signs in on a phone). Tokens
-  live only on the receiver, refreshed there, never logged.
-- **Open question for the maintainer, before any sign-in code:** these clients sign in with the client ID of
-  Microsoft's own apps and send device headers that imitate them (see xal-node and the player's server code).
-  Whether Luch may do the same, or needs another way, is his decision: ask in the issue and wait for the answer.
+- Sign-in, **approved by the maintainer:** do it as Greenlight does, with the same client ID and device headers as
+  Microsoft's own apps (see xal-node and the player's server code). The person signs in on a phone or computer,
+  never on the TV, and the receiver gets a streaming token as
+  [Console accounts](#console-accounts-where-to-sign-in-and-how-credentials-move) says.
 - Input: the receiver's gamepad, through the `input` data channel, in the packet format `channel/input` builds.
 - Parity: the session REST exchange and the input packets are good parity material (a fake streaming service on
   127.0.0.1 replaying the documented responses).
 
 ## PlayStation, through chiaki-ng's protocol
+
+**Issue:** [luch-android#6](https://github.com/Luch-stream/luch-android/issues/6)
 
 **Upstream:** [chiaki-ng/chiaki-ng](https://github.com/chiaki-ng/chiaki-ng), the maintained successor of Chiaki,
 an open-source PS4 and PS5 Remote Play client in C (Linux, Windows, macOS, Android, Steam Deck and more). Licence
@@ -106,8 +184,9 @@ The protocol lives in `lib/` (headers in `lib/include/chiaki/`); the Android cli
   It gives a registration key and a key (`rp_regist_key` and `rp_key` in the result) that every later session needs
   (`ChiakiConnectInfo.regist_key` and `.morning` in `session.h`).
 - **The PSN account ID** is not the sign-in name: chiaki-ng gets it through a PlayStation Network sign-in in a
-  browser (see its documentation). Plan how the person does that for a TV (on a phone, say) in the issue; the ID is
-  account data like a token.
+  browser (see its documentation). In Luch the person does that on a phone or computer; the ID is account data like
+  a token, and reaches a receiver as [Console accounts](#console-accounts-where-to-sign-in-and-how-credentials-move)
+  says.
 - **Session request and control** on TCP 9295 (`session.c`, `ctrl.c`), then the stream over **Takion**, a UDP
   protocol on 9296 (`takion.h`, `streamconnection.c`), with FEC and congestion feedback; a network test ("Senkusha") on
   9297.
@@ -124,11 +203,15 @@ The protocol lives in `lib/` (headers in `lib/include/chiaki/`); the Android cli
   [Licences](/integrate/needs-hardware/#licences), not legal advice), but then the AGPL's network clause applies to
   the combination: ask
   the maintainer in the issue before taking that way.
-- The PSN account ID and the keys from registration are account data: kept on the receiver, never logged.
+- The PSN account ID and the keys from registration are account data: kept in the keychain of the device that
+  registered, moved and revoked as [Console accounts](#console-accounts-where-to-sign-in-and-how-credentials-move)
+  says, never logged.
 - HDR: when the console sends H.265 HDR, the receiver tells its decoder the colour as it already does for Luch HDR
   streams (PROTOCOL.md, section 4: `start`'s `video.color` block), and shows SDR on a screen without HDR.
 
 ## A modded Switch, through SysDVR's protocol
+
+**Issue:** [luch-android#8](https://github.com/Luch-stream/luch-android/issues/8)
 
 **Upstream:** [exelix11/SysDVR](https://github.com/exelix11/SysDVR): a sysmodule for a Switch running custom firmware
 that streams the running game to a client over USB or the network. Its `LICENSE` is **GPL-2.0**; the sources carry

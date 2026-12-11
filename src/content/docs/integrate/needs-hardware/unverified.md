@@ -30,6 +30,8 @@ NVIDIA card. Repository: [luch-linux](https://github.com/Luch-stream/luch-linux)
 
 **Report in:** luch-linux.
 
+**Issue:** [luch-linux#32](https://github.com/Luch-stream/luch-linux/issues/32)
+
 **Steps:**
 
 1. A computer with an NVIDIA GPU and NVIDIA's proprietary driver; note `nvidia-smi`'s driver version. Once on GNOME
@@ -55,6 +57,8 @@ Tested only in code and against the reports.
 
 **Report in:** luch-linux.
 
+**Issue:** [luch-linux#33](https://github.com/Luch-stream/luch-linux/issues/33)
+
 **Steps:**
 
 1. An AMD GPU with Mesa (radeonsi), and if you can, a recent Intel one. Note `vainfo` and the Mesa version.
@@ -74,6 +78,8 @@ expected log lines: luch-linux's [docs/miracast.md, "Real-device test plan"](htt
 and [docs/wifi-direct.md](https://github.com/Luch-stream/luch-linux/blob/main/docs/wifi-direct.md).
 
 **Report in:** luch-linux (results from the Mac or Windows: luch-mac, luch-win).
+
+**Issue:** [luch-linux#34](https://github.com/Luch-stream/luch-linux/issues/34)
 
 **Steps (Linux, a Samsung TV, Screen Mirroring):**
 
@@ -103,6 +109,8 @@ MS-MICE sink, with or without a PIN. Never run against real Windows.
 
 **Report in:** luch-linux (results from the Mac or Windows: luch-mac, luch-win).
 
+**Issue:** [luch-linux#35](https://github.com/Luch-stream/luch-linux/issues/35)
+
 **Steps:**
 
 1. Windows 11: Settings → System → Optional features → add *Wireless Display*; open *Connect*. First with "require
@@ -126,6 +134,8 @@ ends the search by itself, and leaves a TV's own group alone. Tested on emulator
 Repository: [luch-android](https://github.com/Luch-stream/luch-android).
 
 **Report in:** luch-android.
+
+**Issue:** [luch-android#9](https://github.com/Luch-stream/luch-android/issues/9)
 
 **Steps:**
 
@@ -152,6 +162,8 @@ never typed. Details: luch-linux's [docs/airplay.md](https://github.com/Luch-str
 
 **Report in:** the sender's repository: luch-linux, luch-win or luch-mac.
 
+**Issue:** [luch-linux#36](https://github.com/Luch-stream/luch-linux/issues/36)
+
 **Steps:**
 
 1. An LG webOS TV with AirPlay, set in its AirPlay settings to ask for a code each time (the menu's name differs
@@ -176,6 +188,8 @@ cutout, buttons kept clear of them. Checked on emulators only.
 
 **Report in:** luch-android.
 
+**Issue:** [luch-android#10](https://github.com/Luch-stream/luch-android/issues/10)
+
 **Steps:**
 
 1. Phones with a punch-hole camera, a notch, and a waterfall (curved-edge) screen if you have them; gesture navigation
@@ -198,6 +212,8 @@ icons readable in the light theme on every version; backgrounds go under the bar
 
 **Report in:** luch-mac.
 
+**Issue:** [luch-mac#2](https://github.com/Luch-stream/luch-mac/issues/2)
+
 **Steps:**
 
 1. A Mac with Luch.app and an iPhone or iPad with Luch's iOS app (not on the App Store yet: build it from `ios/` with
@@ -219,6 +235,8 @@ shows it, and the system's SDR rendering otherwise (PROTOCOL.md section 4, the r
 The Android receiver tells its decoder the colour. Never seen on a real HDR screen at both ends.
 
 **Report in:** the sender's repository (luch-linux, luch-win, luch-mac); the receiver's side, luch-android.
+
+**Issue:** [luch-linux#38](https://github.com/Luch-stream/luch-linux/issues/38)
 
 **Steps:**
 
@@ -245,6 +263,8 @@ has not been checked against a microphone.
 
 **Report in:** luch-linux (luch-recv, capture), luch-android (the TV's output).
 
+**Issue:** [luch-linux#37](https://github.com/Luch-stream/luch-linux/issues/37)
+
 **Steps:** mirror with sound to each receiver (Android TV, `luch-recv`, a Bluetooth speaker on Linux); play a click
 track or a clapper video; film the screen and record the speaker at 240 fps; 30 minutes of music.
 
@@ -263,6 +283,8 @@ and [luch-win docs/other-tvs.md](https://github.com/Luch-stream/luch-win/blob/ma
 (`luch-win other` lists TVs without Luch and shows to one from a console).
 
 **Report in:** luch-mac, luch-win.
+
+**Issue:** [luch-mac#3](https://github.com/Luch-stream/luch-mac/issues/3), [luch-win#4](https://github.com/Luch-stream/luch-win/issues/4)
 
 **Pass and attach:** as each plan says; at least the device model, the way taken, time to picture, sound in step, and
 the logs.
