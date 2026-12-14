@@ -58,12 +58,33 @@ Luch є з коробки. Архіви релізів є для x86_64 та aar
 Щоб зібрати з вихідного коду: `git clone https://github.com/Luch-stream/luch-linux && cd luch-linux && ./install.sh`
 ([докладніше про збірку](https://github.com/Luch-stream/luch-linux)).
 
+## NixOS
+
+Репозиторій — це flake з модулем NixOS:
+
+```nix
+{
+  inputs.luch.url = "github:Luch-stream/luch-linux";
+
+  imports = [ inputs.luch.nixosModules.default ];
+  services.luch = {
+    enable = true;
+    # users = [ "alice" ];        # до груп video і render (швидкий режим, VA-API)
+    # receive.enable = true;      # цей комп’ютер ще й приймач
+  };
+}
+```
+
+Він встановлює Luch із дозволом для швидкого режиму, luchd як службу користувача, Avahi, порти у файрволі та дозвіл на
+Wi-Fi Direct. Оновлюється Luch тоді через `nixos-rebuild`, а не сам. `nix build github:Luch-stream/luch-linux` збирає
+лише пакунок ([докладніше](https://github.com/Luch-stream/luch-linux/blob/main/docs/building.md#nixos)).
+
 ## Оновлення
 
 Раз на день luchd запитує в GitHub останній реліз; нічого про цей комп’ютер разом із запитом не передається. Коли
 виходить новий, про це каже одне сповіщення, а в меню з’являється **Оновити до …**. Luch, встановлений
 одним рядком, оновлюється сам: завантажує реліз, перевіряє його SHA-256 і перезапускається, щойно на телевізорі нічого не
-показується. Якщо з оновленням прийшов новий помічник швидкого режиму, він ще раз попросить пароль. Пакунок з ALT
+показується. Якщо з оновленням прийшов новий помічник швидкого режиму, він ще раз попросить пароль. Пакунок з ALT чи NixOS
 оновлюється разом із системою.
 
 ![Меню Luch з Update to 0.5.1](../../../../assets/shots/linux-update.png)

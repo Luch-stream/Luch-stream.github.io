@@ -57,12 +57,33 @@ Luch comes out of the box. Release tarballs exist for x86_64 and aarch64.
 To build from source: `git clone https://github.com/Luch-stream/luch-linux && cd luch-linux && ./install.sh`
 ([build details](https://github.com/Luch-stream/luch-linux)).
 
+## NixOS
+
+The repository is a flake with a NixOS module:
+
+```nix
+{
+  inputs.luch.url = "github:Luch-stream/luch-linux";
+
+  imports = [ inputs.luch.nixosModules.default ];
+  services.luch = {
+    enable = true;
+    # users = [ "alice" ];        # added to video and render (fast mode, VA-API)
+    # receive.enable = true;      # this computer as a receiver too
+  };
+}
+```
+
+It installs Luch with the fast mode's permission, luchd as a user service, Avahi, the firewall ports and the Wi-Fi
+Direct permission. Luch then updates with `nixos-rebuild`, not by itself. `nix build github:Luch-stream/luch-linux`
+builds the package alone ([details](https://github.com/Luch-stream/luch-linux/blob/main/docs/building.md#nixos)).
+
 ## Updates
 
 Once a day luchd asks GitHub for the latest release; nothing about this computer goes with the question. When a new
 one is out, one notification says so and the menu shows **Update to …**. Luch installed with the one line updates
 itself: it downloads the release, checks its SHA-256 and restarts once nothing is shown on a TV. If the update brought
-a new fast-mode helper, it asks for the password once more. A package from ALT updates with the system.
+a new fast-mode helper, it asks for the password once more. A package from ALT or NixOS updates with the system.
 
 ![The Luch menu with Update to 0.5.1](../../../assets/shots/linux-update.png)
 

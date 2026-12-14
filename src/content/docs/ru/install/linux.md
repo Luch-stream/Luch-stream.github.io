@@ -57,12 +57,33 @@ curl -fsSL https://github.com/Luch-stream/luch-linux/releases/latest/download/in
 Собрать из исходников: `git clone https://github.com/Luch-stream/luch-linux && cd luch-linux && ./install.sh`
 ([подробнее о сборке](https://github.com/Luch-stream/luch-linux)).
 
+## NixOS
+
+Репозиторий — это flake с модулем NixOS:
+
+```nix
+{
+  inputs.luch.url = "github:Luch-stream/luch-linux";
+
+  imports = [ inputs.luch.nixosModules.default ];
+  services.luch = {
+    enable = true;
+    # users = [ "alice" ];        # в группы video и render (быстрый режим, VA-API)
+    # receive.enable = true;      # этот компьютер ещё и приёмник
+  };
+}
+```
+
+Он ставит Луч с разрешением для быстрого режима, luchd как пользовательскую службу, Avahi, порты в файрволе и разрешение
+на Wi-Fi Direct. Обновляется Луч тогда через `nixos-rebuild`, а не сам. `nix build github:Luch-stream/luch-linux`
+собирает только пакет ([подробнее](https://github.com/Luch-stream/luch-linux/blob/main/docs/building.md#nixos)).
+
 ## Обновления
 
 Раз в день luchd спрашивает у GitHub последний релиз; ничего об этом компьютере вместе с вопросом не уходит. Когда
 выходит новый, одно уведомление скажет об этом, а в меню появится **Update to …**. Луч, установленный одной строкой,
 обновляется сам: скачивает релиз, проверяет его SHA-256 и перезапускается, как только на ТВ ничего не показывается.
-Если с обновлением пришёл новый помощник быстрого режима, он ещё раз спросит пароль. Пакет из ALT обновляется вместе с
+Если с обновлением пришёл новый помощник быстрого режима, он ещё раз спросит пароль. Пакет из ALT или NixOS обновляется вместе с
 системой.
 
 ![Меню Луча с Update to 0.5.1](../../../../assets/shots/linux-update.png)

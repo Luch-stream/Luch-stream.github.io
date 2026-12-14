@@ -29,7 +29,9 @@ import Ways from '../../../../components/Ways.astro';
 ## Першого разу
 
 - **Google TV** може потребувати ввімкнення «дозволити іншим керувати трансляцією».
-- **Apple TV, телевізори з AirPlay:** на телевізорі з’явиться код із 4 цифр, який вводять один раз. До пристроїв, які
+- **Apple TV, телевізори з AirPlay:** на телевізорі з’явиться код із 4–8 цифр, який вводять один раз; телевізор із
+  паролем запитає пароль, а той, що блокується після хибних кодів, скаже, коли спробувати знову. Телевізори LG теж
+  сполучаються. До пристроїв, які
   показують екран лише через FairPlay від Apple (деякі проєктори), Luch дістається старим способом.
 - **DLNA:** Samsung, LG і Sony один раз запитують «дозволити цей пристрій».
 - **Miracast:** телевізор запитує «Дозволити?». Через Wi-Fi Direct (більшість Samsung та LG) Linux знаходить його
@@ -45,4 +47,5 @@ import Ways from '../../../../components/Ways.astro';
   ([докладніше](https://github.com/Luch-stream/luch-mac/blob/main/docs/other-tvs.md)).
 - **Windows:** Google Cast, AirPlay, DLNA, Miracast через мережу та через Wi-Fi Direct
   ([докладніше](https://github.com/Luch-stream/luch-win/blob/main/docs/other-tvs.md)).
-- **Телефон з Android:** телевізори з Cast, DLNA та AirPlay.
+- **Телефон з Android:** телевізори з Cast, DLNA та AirPlay. Якщо потягнути список донизу, він знайде й телевізори
+  Samsung і LG через Wi-Fi Direct.
