@@ -8,6 +8,7 @@ const { lang = 'en' } = Astro.props;
 const base = lang === 'en' ? '' : `/${lang}`;
 const pick = (en: string, ru: string, uk: string) => ({ en, ru, uk })[lang];
 const gh = 'https://github.com/Luch-stream/';
+const als = 'https://altlinux.space/Luch/';
 
 const t = {
 	en: { sends: 'Sends', shows: 'Shows', install: 'Install', source: 'Source' },
@@ -81,6 +82,7 @@ const devices = [
 		roles: ['sends'],
 		repo: 'luch-linux',
 		repoPath: '/tree/main/browser-extension',
+		alsPath: '/src/branch/main/browser-extension',
 	},
 ];
 ---
@@ -102,14 +104,24 @@ const devices = [
 					</span>
 					<span class="device-cta">{t.install} →</span>
 				</a>
-				<a
-					class="device-repo"
-					href={`${gh}${d.repo}${d.repoPath ?? ''}`}
-					title={`${t.source}: Luch-stream/${d.repo}`}
-					aria-label={`${t.source}: Luch-stream/${d.repo}`}
-				>
-					<PlatformIcon name="github" size={16} />
-				</a>
+				<span class="device-repos">
+					<a
+						class="device-repo"
+						href={`${gh}${d.repo}${d.repoPath ?? ''}`}
+						title={`${t.source}: GitHub`}
+						aria-label={`${t.source}: GitHub, Luch-stream/${d.repo}`}
+					>
+						<PlatformIcon name="github" size={16} />
+					</a>
+					<a
+						class="device-repo"
+						href={`${als}${d.repo}${d.alsPath ?? ''}`}
+						title={`${t.source}: ALT Linux Space`}
+						aria-label={`${t.source}: ALT Linux Space, Luch/${d.repo}`}
+					>
+						<PlatformIcon name="als" size={16} />
+					</a>
+				</span>
 			</article>
 		))
 	}

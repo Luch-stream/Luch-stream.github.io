@@ -244,10 +244,14 @@
 	font-weight: 600;
 	color: var(--sl-color-accent);
 }
-.device-repo {
+.device-repos {
 	position: absolute;
 	top: 1rem;
 	right: 1rem;
+	display: flex;
+	gap: 0.15rem;
+}
+.device-repo {
 	display: grid;
 	place-items: center;
 	width: 2rem;

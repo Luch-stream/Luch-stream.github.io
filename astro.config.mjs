@@ -33,6 +33,9 @@ export default defineConfig({
 				{ icon: 'telegram', label: 'Telegram', href: 'https://t.me/luch_stream' },
 				{ icon: 'heart', label: 'Support Luch', href: 'https://toxblh.com/support/' },
 			],
+			components: {
+				SocialIcons: './src/components/SocialIcons.astro',
+			},
 			editLink: {
 				baseUrl: 'https://github.com/Luch-stream/Luch-stream.github.io/edit/main/',
 			},

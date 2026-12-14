@@ -9,6 +9,7 @@ import phone from '../assets/icons/kinds/kind-phone-symbolic.svg?raw';
 import speaker from '../assets/icons/kinds/kind-speaker-symbolic.svg?raw';
 import projector from '../assets/icons/kinds/kind-projector-symbolic.svg?raw';
 import group from '../assets/icons/kinds/kind-group-symbolic.svg?raw';
+import als from '../assets/icons/altlinux-space.svg?raw';
 
 interface Props {
 	name: string;
@@ -43,6 +44,7 @@ const icons: Record<string, string> = {
 	group: symbolic(group),
 	github: brand(siGithub.path),
 	forgejo: brand(siForgejo.path),
+	als: als.replace(/<\?xml[^>]*>/, '').replace(/<!--[\s\S]*?-->/g, ''),
 };
 const svg = icons[name];
 if (!svg) throw new Error(`PlatformIcon: no icon "${name}"`);

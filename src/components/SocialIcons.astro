@@ -1,0 +1,22 @@
+---
+// Starlight's header icons plus the ALT Linux Space mirror, which has no built-in icon.
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+import PlatformIcon from './PlatformIcon.astro';
+---
+
+<Default />
+<a href="https://altlinux.space/Luch" rel="me" class="sl-flex als-link" title="ALT Linux Space">
+	<span class="sr-only">ALT Linux Space</span>
+	<PlatformIcon name="als" size={16} />
+</a>
+
+<style>
+	.als-link {
+		color: var(--sl-color-text-accent);
+		padding: 0.5em;
+		margin: -0.5em;
+	}
+	.als-link:hover {
+		color: var(--sl-color-white);
+	}
+</style>
