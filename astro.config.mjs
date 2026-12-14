@@ -29,6 +29,9 @@ export default defineConfig({
 			},
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Luch-stream' },
+				{ icon: 'discord', label: 'Discord', href: 'https://discord.gg/RSQ4tMJY9W' },
+				{ icon: 'telegram', label: 'Telegram', href: 'https://t.me/luch_stream' },
+				{ icon: 'heart', label: 'Support Luch', href: 'https://toxblh.com/support/' },
 			],
 			editLink: {
 				baseUrl: 'https://github.com/Luch-stream/Luch-stream.github.io/edit/main/',
